@@ -1,0 +1,11 @@
+grammar,pattern,count,ok,failed,ungenerated,seconds
+v2_demo_grammar.yml,report,10,10,0,0,0.1438586000003852
+v2_demo_grammar.yml,field_text,10,10,0,0,0.0575594000001729
+v2_demo_grammar.yml,field_number,10,10,0,0,0.05404859999907785
+simple_grammar_2.5.yml,root,10,10,0,0,0.024214799999754177
+simple_grammar_txt.yml,root,10,10,0,0,0.03791520000231685
+grammar_root.yml,day_datetime,10,10,0,0,1.7294497000002593
+grammar_root.yml,groups_header,10,10,0,0,1.4240217000005941
+grammar_root.yml,month_day,10,10,0,0,1.40899939999872
+grammar_root.yml,weeks_calendar,10,0,0,10,26.157410699997854
+grammar_root.yml,lesson_frame_1_group_2h_assumed,10,0,0,10,32.70616430000155

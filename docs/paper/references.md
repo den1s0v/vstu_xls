@@ -1,0 +1,56 @@
+# Библиография
+
+Список порождён из [references.bib](references.bib) скриптом `scripts/bib_to_md.py`. Статус: **сверено** — метаданные проверены по первоисточнику/DOI при подготовке; **сверить** — приведено по памяти, перед подачей проверить том, страницы, DOI.
+
+- **[Aho1975]** Aho A.V., Johnson S.C., Ullman J.D. Deterministic Parsing of Ambiguous Grammars. Communications of the ACM, 18(8), pp. 441–452, 1975. _(сверить)_
+- **[Allen1983]** Allen J.F. Maintaining Knowledge about Temporal Intervals. Communications of the ACM, 26(11), pp. 832–843, 1983. _(сверить)_
+- **[Balbiani1998]** Balbiani P., Condotta J.F., Fariñas del Cerro L. A Model for Reasoning about Bidimensional Temporal Relations. Proc. 6th Int. Conf. on Principles of Knowledge Representation and Reasoning (KR), pp. 124–130, 1998. _(сверить)_
+- **[Barowy2015]** Barowy D.W., Gulwani S., Hart T., Zorn B. FlashRelate: Extracting Relational Data from Semi-Structured Spreadsheets Using Examples. Proc. 36th ACM SIGPLAN Conf. on Programming Language Design and Implementation (PLDI), 2015. [DOI](https://doi.org/10.1145/2737924.2737952) _(сверено)_
+- **[Bellman1958]** Bellman R. On a Routing Problem. Quarterly of Applied Mathematics, 16, pp. 87–90, 1958. _(сверить)_
+- **[Brabrand2010]** Brabrand C., Giegerich R., Møller A. Analyzing Ambiguity of Context-Free Grammars. Science of Computer Programming, 75(3), pp. 176–191, 2010. _(сверить)_
+- **[ChenCafarella2013]** Chen Z., Cafarella M. Automatic Web Spreadsheet Data Extraction. Proc. 3rd Int. Workshop on Semantic Search over the Web (SSW@VLDB), 2013. _(сверить)_
+- **[Claessen2000]** Claessen K., Hughes J. QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs. Proc. 5th ACM SIGPLAN Int. Conf. on Functional Programming (ICFP), pp. 268–279, 2000. _(сверить)_
+- **[Cormen2009]** Cormen T.H., Leiserson C.E., Rivest R.L., Stein C. Introduction to Algorithms. MIT Press, 2009. _(сверить)_
+- **[Couasnon2006]** Coüasnon B. DMOS, a Generic Document Recognition Method: Application to Table Structure Analysis in a General and in a Specific Way. Int. J. Document Analysis and Recognition, 8(2–3), pp. 111–122, 2006. _(сверить)_
+- **[CrespiReghizzi2008]** Crespi Reghizzi S., Pradella M. A CKY Parser for Picture Grammars. Information Processing Letters, 105(6), pp. 213–217, 2008. [DOI](https://doi.org/10.1016/j.ipl.2007.09.002) _(сверено)_
+- **[Davis2018]** Davis J.C., Coghlan C.A., Servant F., Lee D. The Impact of Regular Expression Denial of Service (ReDoS) in Practice: An Empirical Study at the Ecosystem Scale. Proc. ESEC/FSE, pp. 246–256, 2018. _(сверить)_
+- **[Dechter1991]** Dechter R., Meiri I., Pearl J. Temporal Constraint Networks. Artificial Intelligence, 49(1–3), pp. 61–95, 1991. _(сверить)_
+- **[Dong2019]** Dong H., Liu S., Han S., Fu Z., Zhang D. TableSense: Spreadsheet Table Detection with Convolutional Neural Networks. Proc. AAAI Conf. on Artificial Intelligence, 33, pp. 69–76, 2019. _(сверить)_
+- **[Embley2006]** Embley D.W., Hurst M., Lopresti D., Nagy G. Table-Processing Paradigms: A Research Survey. Int. J. Document Analysis and Recognition, 8(2–3), pp. 66–86, 2006. _(сверить)_
+- **[Floyd1962]** Floyd R.W. Algorithm 97: Shortest Path. Communications of the ACM, 5(6), pp. 345, 1962. _(сверить)_
+- **[Ford2004]** Ford B. Parsing Expression Grammars: A Recognition-Based Syntactic Foundation. Proc. 31st ACM SIGPLAN-SIGACT Symp. on Principles of Programming Languages (POPL), pp. 111–122, 2004. _(сверить)_
+- **[Giammarresi1992]** Giammarresi D., Restivo A. Recognizable Picture Languages. Int. J. Pattern Recognition and Artificial Intelligence, 6(2–3), pp. 241–256, 1992. _(сверить)_
+- **[Giammarresi1997]** Giammarresi D., Restivo A. Two-dimensional Languages. Handbook of Formal Languages, Vol. 3, pp. 215–267, 1997. _(сверить)_
+- **[Godefroid2008]** Godefroid P., Kiezun A., Levin M.Y. Grammar-Based Whitebox Fuzzing. Proc. ACM SIGPLAN Conf. on Programming Language Design and Implementation (PLDI), pp. 206–215, 2008. _(сверить)_
+- **[Hermans2015]** Hermans F., Murphy-Hill E. Enron's Spreadsheets and Related Emails: A Dataset and Analysis. Proc. 37th Int. Conf. on Software Engineering, SEIP track (ICSE), pp. 7–16, 2015. _(сверить)_
+- **[Holler2012]** Holler C., Herzig K., Zeller A. Fuzzing with Code Fragments. Proc. 21st USENIX Security Symposium, pp. 445–458, 2012. _(сверить)_
+- **[HopcroftUllman1979]** Hopcroft J.E., Ullman J.D. Introduction to Automata Theory, Languages, and Computation. Addison-Wesley, 1979. _(сверить)_
+- **[Hurst2000]** Hurst M.F. The Interpretation of Tables in Texts. University of Edinburgh, 2000. _(сверить)_
+- **[Johnson1975]** Johnson S.C. Yacc: Yet Another Compiler-Compiler. Bell Laboratories, (Computing Science Technical Report 32), 1975. _(сверить)_
+- **[Klint1994]** Klint P., Visser E. Using Filters for the Disambiguation of Context-Free Grammars. Proc. ASMICS Workshop on Parsing Theory, Milan, 1994. _(сверить)_
+- **[Klint2005]** Klint P., Lämmel R., Verhoef C. Toward an engineering discipline for grammarware. ACM Trans. Softw. Eng. Methodol., 14(3), pp. 331–380, 2005. [DOI](https://doi.org/10.1145/1072997.1073000) _(сверено)_
+- **[Koci2019]** Koci E., Thiele M., Rehak J., Romero O., Lehner W. DECO: A Dataset of Annotated Spreadsheets for Layout and Table Recognition. Proc. 15th Int. Conf. on Document Analysis and Recognition (ICDAR), pp. 1280–1285, 2019. [DOI](https://doi.org/10.1109/icdar.2019.00207) _(сверено)_
+- **[Kowalski1979]** Kowalski R. Algorithm = Logic + Control. Communications of the ACM, 22(7), pp. 424–436, 1979. _(сверить)_
+- **[Kozen1977]** Kozen D. Lower Bounds for Natural Proof Systems. Proc. 18th Annual Symp. on Foundations of Computer Science (FOCS), pp. 254–266, 1977. _(сверить)_
+- **[LeGulwani2014]** Le V., Gulwani S. FlashExtract: A Framework for Data Extraction by Examples. Proc. 35th ACM SIGPLAN Conf. on Programming Language Design and Implementation (PLDI), pp. 542–553, 2014. _(сверить)_
+- **[Lesk1975]** Lesk M.E., Schmidt E. Lex –- A Lexical Analyzer Generator. Bell Laboratories, (Computing Science Technical Report 39), 1975. _(сверить)_
+- **[Marriott1994]** Marriott K. Constraint Multiset Grammars. Proc. IEEE Symp. on Visual Languages, pp. 118–125, 1994. _(сверить)_
+- **[Marriott1998]** Marriott K., Meyer B. Visual Language Theory. Springer, 1998. _(сверить)_
+- **[Maurer1990]** Maurer P.M. Generating Test Data with Enhanced Context-Free Grammars. IEEE Software, 7(4), pp. 50–56, 1990. _(сверить)_
+- **[Pivk2007]** Pivk A., Cimiano P., Sure Y., Gams M., Rajkovič V., Studer R. Transforming Arbitrary Tables into Logical Form with TARTAR. Data & Knowledge Engineering, 60(3), pp. 567–595, 2007. _(сверить)_
+- **[Pradella2011]** Pradella M., Cherubini A., Crespi Reghizzi S. A Unifying Approach to Picture Grammars. Information and Computation, 2011. [DOI](https://doi.org/10.1016/j.ic.2011.07.001) _(сверено)_
+- **[Prusa2023]** Průša D. Two-Dimensional Rank-Reducing Grammars and Their Complexity. Journal of Automata, Languages and Combinatorics, 28(1–3), pp. 143–166, 2023. [DOI](https://doi.org/10.25596/jalc-2023-143) _(сверено)_
+- **[Purdom1972]** Purdom P. A Sentence Generator for Testing Parsers. BIT Numerical Mathematics, 12(3), pp. 366–375, 1972. _(сверить)_
+- **[Redziejowski2007]** Redziejowski R.R. Parsing Expression Grammar as a Primitive Recursive-Descent Parser with Backtracking. Fundamenta Informaticae, 79(3–4), pp. 513–524, 2007. _(сверить)_
+- **[Redziejowski2009]** Redziejowski R.R. Applying Classical Concepts to Parsing Expression Grammar. Fundamenta Informaticae, 93(1–3), pp. 325–336, 2009. [DOI](https://doi.org/10.3233/fi-2009-0105) _(сверено)_
+- **[Rosenfeld1979]** Rosenfeld A. Picture Languages: Formal Models for Picture Recognition. Academic Press, 1979. _(сверить)_
+- **[Selinger1979]** Selinger P.G., Astrahan M.M., Chamberlin D.D., Lorie R.A., Price T.G. Access Path Selection in a Relational Database Management System. Proc. ACM SIGMOD Int. Conf. on Management of Data, pp. 23–34, 1979. _(сверить)_
+- **[Shaw1969]** Shaw A.C. A Formal Picture Description Scheme as a Basis for Picture Processing Systems. Information and Control, 14(1), pp. 9–52, 1969. _(сверить)_
+- **[Shigarov2017]** Shigarov A.O., Mikhailov A.A. Rule-based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems, 71, pp. 123–136, 2017. [DOI](https://doi.org/10.1016/j.is.2017.08.004) _(сверено)_
+- **[Shigarov2019]** Shigarov A., Khristyuk V., Mikhailov A. TabbyXL: Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation. SoftwareX, 10, pp. 100270, 2019. [DOI](https://doi.org/10.1016/j.softx.2019.100270) _(сверено)_
+- **[Shigarov2023]** Shigarov A. Table Understanding: Problem Overview. WIREs Data Mining and Knowledge Discovery, 13(1), pp. e1482, 2023. _(сверить)_
+- **[Stergiou2000]** Stergiou K., Koubarakis M. Backtracking Algorithms for Disjunctions of Temporal Constraints. Artificial Intelligence, 120(1), pp. 81–117, 2000. _(сверить)_
+- **[vandenBrand2002]** van den Brand M., Scheerder J., Vinju J.J., Visser E. Disambiguation Filters for Scannerless Generalized LR Parsers. Compiler Construction (CC 2002), 2304, pp. 143–158, 2002. _(сверить)_
+- **[Warshall1962]** Warshall S. A Theorem on Boolean Matrices. Journal of the ACM, 9(1), pp. 11–12, 1962. _(сверить)_
+- **[Yannakakis1981]** Yannakakis M. Algorithms for Acyclic Database Schemes. Proc. 7th Int. Conf. on Very Large Data Bases (VLDB), pp. 82–94, 1981. _(сверить)_
+- **[Zanibbi2004]** Zanibbi R., Blostein D., Cordy J.R. A Survey of Table Recognition: Models, Observations, Transformations, and Inferences. Int. J. Document Analysis and Recognition, 7(1), pp. 1–16, 2004. _(сверить)_

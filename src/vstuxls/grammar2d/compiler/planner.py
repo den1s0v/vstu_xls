@@ -183,6 +183,20 @@ class CandidateIndex:
                 yield m
 
 
+class LinearIndex:
+    """Базовая линия без индекса: линейный перебор всех совпадений (для абляции, см. `Engine(use_index=False)`)."""
+
+    def __init__(self, matches: list) -> None:
+        self.matches = matches
+
+    def query(self, windows: tuple[Window, Window, Window, Window]):
+        for m in self.matches:
+            b = m.box
+            if (windows[0][0] <= b[0] <= windows[0][1] and windows[1][0] <= b[1] <= windows[1][1]
+                    and windows[2][0] <= b[2] <= windows[2][1] and windows[3][0] <= b[3] <= windows[3][1]):
+                yield m
+
+
 def plan_summary(plan: AreaPlan) -> str:
     """Читаемое описание плана — для отладки и отчёта `explain`."""
     kind = 'область' if plan.pattern.kind is PKind.AREA else plan.pattern.kind.value

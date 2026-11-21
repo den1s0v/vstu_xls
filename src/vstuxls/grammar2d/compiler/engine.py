@@ -25,8 +25,10 @@ from vstuxls.grammar2d.compiler.geometry import GeometryAnalyzer
 from vstuxls.grammar2d.compiler.ir import ComponentIR, GrammarIR, PatternIR, PKind
 from vstuxls.grammar2d.compiler.lint import reachable_patterns
 from vstuxls.grammar2d.compiler.planner import (
-    EDGES, INF, AreaPlan, CandidateIndex, build_area_plan, order_components, window_for,
+    EDGES, INF, AreaPlan, CandidateIndex, LinearIndex, build_area_plan, order_components, window_for,
 )
+
+_FREE: tuple[float, float] = (-INF, INF)
 
 RectT = tuple[int, int, int, int]  # left, top, right, bottom (линии сетки)
 _BIG = 10 ** 9
@@ -74,8 +76,15 @@ class EngineResult:
 
 class Engine:
     def __init__(self, ir: GrammarIR, *, max_parses_per_box: int = 2, max_matches_per_pattern: int = 50_000,
-                 max_chains: int = 5_000, strict_cell_size: bool = False) -> None:
+                 max_chains: int = 5_000, strict_cell_size: bool = False,
+                 use_windows: bool = True, use_order: bool = True, use_index: bool = True) -> None:
+        """`use_windows/use_order/use_index` — флаги абляции (по умолчанию включены): выключение компонентов
+        плана не меняет множество разборов, только стоимость поиска (наивная интерпретация = все выключены)."""
         self.ir = ir
+        self.use_windows = use_windows
+        self.use_order = use_order
+        self.use_index = use_index
+        self.stats: dict[str, float] = {'visited': 0, 'finished': 0, 'space': 0.0}
         # Старый матчер не проверял `size` у терминалов; по умолчанию это сохранено, но нарушения сообщаются.
         self.strict_cell_size = strict_cell_size
         self.max_parses_per_box = max_parses_per_box
@@ -87,6 +96,7 @@ class Engine:
     # ------------------------------------------------------------------ запуск
     def run(self, grid) -> EngineResult:
         self.matches: dict[str, list[NMatch]] = {}
+        self.stats = {'visited': 0, 'finished': 0, 'space': 0.0}
         self.warnings: list[str] = []
         self.plans: dict[str, AreaPlan] = {}
         self._cand_cache: dict[str, list[NMatch]] = {}
@@ -171,10 +181,13 @@ class Engine:
         self._cand_cache[name] = out
         return out
 
+    def _make_index(self, matches: list):
+        return CandidateIndex(matches) if self.use_index else LinearIndex(matches)
+
     def _index(self, name: str) -> CandidateIndex:
         idx = self._index_cache.get(name)
         if idx is None:
-            idx = self._index_cache[name] = CandidateIndex(self.candidates(name))
+            idx = self._index_cache[name] = self._make_index(self.candidates(name))
         return idx
 
     # ------------------------------------------------------------------ диспетчер
@@ -241,7 +254,11 @@ class Engine:
                 counts[c.name] = len(cands[c.name])
                 if not cands[c.name]:
                     return []
-        order = order_components(plan, counts)
+        space = 1.0
+        for n_c in counts.values():
+            space *= 1 if n_c >= _BIG else n_c
+        self.stats['space'] += space  # размер неотсечённого пространства поиска (произведение числа кандидатов)
+        order = order_components(plan, counts) if self.use_order else list(plan.required)
         ctx = _AreaCtx(p, plan, order, cands)
         self._search(ctx, 0, {}, {}, [])
         return self._finalize_matches(p, ctx.results)
@@ -268,7 +285,7 @@ class Engine:
         if not dyn:
             idx = ctx.indexes.get(c.name)
             if idx is None:
-                idx = ctx.indexes[c.name] = CandidateIndex(ctx.cands[c.name])
+                idx = ctx.indexes[c.name] = self._make_index(ctx.cands[c.name])
             return list(idx.query(wins))
         # array-in-context: границы региона берутся из окон (самые широкие допустимые)
         gb = self.grid_box
@@ -306,15 +323,22 @@ class Engine:
             return
         c = ctx.order[i]
         xcl, ycl = plan.closures['x'], plan.closures['y']
-        wl = window_for(xcl, bound, f'{c.name}.left')
-        wr = window_for(xcl, bound, f'{c.name}.right')
-        wt = window_for(ycl, bound, f'{c.name}.top')
-        wb = window_for(ycl, bound, f'{c.name}.bottom')
-        if wl[0] > wl[1] or wr[0] > wr[1] or wt[0] > wt[1] or wb[0] > wb[1]:
-            return
-        up_x, dn_x = xcl.get((f'{c.name}.left', f'{c.name}.right')), xcl.get((f'{c.name}.right', f'{c.name}.left'))
-        up_y, dn_y = ycl.get((f'{c.name}.top', f'{c.name}.bottom')), ycl.get((f'{c.name}.bottom', f'{c.name}.top'))
+        # Для array-in-context окна входят в семантику (регион массива), поэтому они считаются всегда.
+        windowed = self.use_windows or bool(self._dynamic_members(c))
+        if windowed:
+            wl = window_for(xcl, bound, f'{c.name}.left')
+            wr = window_for(xcl, bound, f'{c.name}.right')
+            wt = window_for(ycl, bound, f'{c.name}.top')
+            wb = window_for(ycl, bound, f'{c.name}.bottom')
+            if wl[0] > wl[1] or wr[0] > wr[1] or wt[0] > wt[1] or wb[0] > wb[1]:
+                return
+            up_x, dn_x = xcl.get((f'{c.name}.left', f'{c.name}.right')), xcl.get((f'{c.name}.right', f'{c.name}.left'))
+            up_y, dn_y = ycl.get((f'{c.name}.top', f'{c.name}.bottom')), ycl.get((f'{c.name}.bottom', f'{c.name}.top'))
+        else:
+            wl = wr = wt = wb = _FREE
+            up_x = dn_x = up_y = dn_y = None
         for cand in self._query_comp(ctx, c, (wl, wt, wr, wb)):
+            self.stats['visited'] += 1
             w, h = cand.box[2] - cand.box[0], cand.box[3] - cand.box[1]
             if up_x is not None and w > up_x or dn_x is not None and w < -dn_x:
                 continue
@@ -360,6 +384,7 @@ class Engine:
 
     def _finish_area(self, ctx: '_AreaCtx', bound: dict[str, int], chosen: dict[str, NMatch]) -> None:
         p, plan = ctx.p, ctx.plan
+        self.stats['finished'] += 1
         inner = [chosen[c.name] for c in plan.required if c.inner]
         box = (min(m.box[0] for m in inner), min(m.box[1] for m in inner),
                max(m.box[2] for m in inner), max(m.box[3] for m in inner))
@@ -440,7 +465,9 @@ class Engine:
                 ctx.cands[c.name] = self._comp_candidates(c)
             idx = ctx.indexes.get(c.name)
             if idx is None:
-                idx = ctx.indexes[c.name] = CandidateIndex(ctx.cands[c.name])
+                idx = ctx.indexes[c.name] = self._make_index(ctx.cands[c.name])
+            if not self.use_windows:
+                wins = (_FREE, _FREE, _FREE, _FREE)  # проверка отложена на точную проверку сети ниже
             cands = idx.query(wins)
         best = None
         best_box = extend_from

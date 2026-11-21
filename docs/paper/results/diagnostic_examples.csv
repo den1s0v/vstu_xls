@@ -1,0 +1,11 @@
+code,severity,pattern,message,witness
+GEO001,error,lesson_frame_1_group_2h__hor_layout,ограничения по оси x несовместимы: паттерн не может совпасть,first_group.right - this.right <= 0  (расположение `first_group`: right − this.right in 0..0); first_group.left - first_group.right <= -4  (вычисленный размер паттерна `group_in_header`); this.left - first_group.left <= 0  (расположение `first_group`: left − this.left in 0..0); this.right - this.left <= 1  (size паттерна `lesson_frame_1_group_2h__hor_layout`);  сумма = -3 < 0
+LEX001,warning,,"тип `teacher` делит строки с типами: `discipline`, `month_name`, `room`, `week_day`, `lesson_kind`, `teacher_with_room`, `discipline_without_teacher`, `group`, `schedule_title`, `lesson_kind_4h`, `lesson_kind_6h`, `lesson_kind_2h`, `lesson_kind_2h_with_room`","'Я-    Б.  Э,' -> teacher: 0.95, discipline: 0.95"
+G007,warning,,тип ячейки `subgroup` не используется ни одним терминалом,
+AMB001,warning,teacher,"альтернативы в `teacher` могут совпасть на одном месте, правило выбора не задано: `teacher`~`teacher_with_room`","`teacher` и `teacher_with_room` имеют общие обязательные типы ячеек: ['teacher', 'teacher_with_room']; размеры пересекаются"
+POL001,warning,discipline_with_single_group,фильтрация накладывающихся кандидатов отключена (`allows_overlapping`): конфликт откладывается до родителя,
+G020,warning,lesson_frame_1_group_2h__hor_layout,v1: `size: 1..1 x 3..3` у компонента трактуется как размер родителя `lesson_frame_1_group_2h__hor_layout`,
+POL004,warning,lesson_frame_1_group_4h_assumed,отрицательный вес (-10.0) используется для проверки отсутствия,
+GEO003,info,groups_header,ограничение избыточно: size паттерна `groups_header`,
+AMB002,info,discipline_for_lesson,"в `discipline_for_lesson` 3 пар(ы) альтернатив пересекаются, конфликт разрешается: overlap full у `discipline_for_lesson` (height-max, precision-max)",
+GEO002,info,discipline_with_groups_horizontal_layout,"расположение `group`: right − this.right in 1..4: заявлено 1..4, фактически допустимо 3..4",

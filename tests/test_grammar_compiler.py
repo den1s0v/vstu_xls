@@ -302,6 +302,41 @@ class EngineTestCase(unittest.TestCase):
         self.assertEqual(1, len(res.roots))
 
 
+ABLATIONS = {
+    'no_windows': dict(use_windows=False),
+    'no_order': dict(use_order=False),
+    'no_index': dict(use_index=False),
+    'naive': dict(use_windows=False, use_order=False, use_index=False),
+}
+
+
+def signature(res):
+    """Множество разборов: (шаблон, рамка, округлённая точность) по всем паттернам."""
+    return {name: sorted((m.box, round(m.precision, 6)) for m in ms) for name, ms in res.matches.items()}
+
+
+class AblationEquivalenceTestCase(unittest.TestCase):
+    """Окна, порядок и индекс — только оптимизации: множество разборов не зависит от них."""
+
+    def check(self, ir, grid):
+        base = signature(Engine(ir, strict_cell_size=True).run(grid))
+        for name, kw in ABLATIONS.items():
+            with self.subTest(config=name):
+                self.assertEqual(base, signature(Engine(ir, strict_cell_size=True, **kw).run(grid)))
+
+    def test_demo_grammar(self):
+        ir = compile_grammar(DEMO, lexical=False, ambiguity=False, geometry=False).ir
+        for text in ('TITLE\nName:\talpha\nAge:\t42\nKey:\tvalue\n', 'TITLE\nName:\t\talpha\n',
+                     'TITLE\nXyz:\tName:\talpha\n', 'TITLE\nName:\talpha\n(note)\n'):
+            self.check(ir, TxtGrid(text))
+
+    def test_real_sheet(self):
+        from vstuxls.converters.xlsx import ExcelGrid
+
+        ir = compile_grammar(DATA / 'sea_grammar_1.yml', lexical=False, ambiguity=False, geometry=False).ir
+        self.check(ir, ExcelGrid.read_xlsx(DATA / 'sea9.xlsx'))
+
+
 class DiffAgainstOldMatcherTestCase(unittest.TestCase):
     """Новый движок обязан находить те же корни, что и старый матчер на корпусе `test_data`."""
 
