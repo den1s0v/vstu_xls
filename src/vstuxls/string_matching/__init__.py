@@ -45,7 +45,14 @@ def read_cell_types(
                     base_dir=base_dir,
                 )
 
-        config_file = find_file_under_path(config_file, base_dir or '.')
+        resolved = find_file_under_path(config_file, base_dir or '.')
+        if resolved is None:
+            if raise_on_error:
+                raise FileNotFoundError(
+                    f"Config file not found: `{config_file}` (base_dir={base_dir or '.'!r})."
+                )
+            return None
+        config_file = resolved
         with open(config_file, encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
