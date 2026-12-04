@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "vstu-xls"
-version = "0.2.0-preview"
+version = "0.2.2-preview"
 description = "2D-grammar parser developed primarily for VSTU schedules in spreadsheet format"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,3 +21,9 @@ dependencies = [
 
 [project.scripts]
 vstuxls = "vstuxls.cli.build_schedule_metadata:main"
+
+[tool.setuptools.package-data]
+"vstuxls.cnf" = ["*.yml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
