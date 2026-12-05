@@ -64,7 +64,7 @@ patterns:
         location: left, top, bottom
 
       grid:
-        pattern: timetable_grid  # TODO ...
+        pattern: timetable_grid
 
 
 

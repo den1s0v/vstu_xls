@@ -66,7 +66,7 @@ patterns:
         location: left, top, bottom
 
       grid:
-        pattern: timetable_grid  # TODO ...
+        pattern: timetable_grid
 
 
 
@@ -394,7 +394,7 @@ patterns:
     description: дисциплина, сопоставленная с 1 группой
     kind: area
     # v2: policies.discipline_with_single_group.exclusive: false
-    allows_overlapping: true   # отключаем пост-фильтрацию найденного (она съедает часть совпадений!!?)
+    exclusive: false   # отключаем пост-фильтрацию найденного (она съедает часть совпадений!!? - TODO проверить)
     extends: discipline_with_groups
 
     inner:  # содержимое
@@ -457,7 +457,7 @@ patterns:
     description: '"ИН." "ЯЗ." по левой стороне, с пропуском в середине'
     kind: area
     # v2: policies.discipline_with_groups_horizontal_layout.exclusive: false
-    allows_overlapping: true
+    exclusive: false
     extends: discipline_with_groups_lab_left
     # static_data:
     #   subgroup: left
