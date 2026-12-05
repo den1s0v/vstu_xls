@@ -375,7 +375,7 @@ def summarize(abl, scal, stat, examples, fz, meta, timeout: float = 60.0) -> str
     out += ['Диагностики по кодам:', '']
     out += [md_table(['грамматика', 'коды'], [[r['grammar'], r['codes']] for r in stat]), '']
     out += ['### Примеры диагностик на основной грамматике (по одной на код)', '']
-    out += [md_table(['код', 'серьёзность', 'паттерн', 'сообщение', 'свидетель'],
+    out += [md_table(['код', 'серьёзность', 'паттерн', 'сообщение', 'пример'],
                      [[e['code'], e['severity'], e['pattern'] or '', str(e['message']).replace('|', '\\|')[:160],
                        str(e['witness'] or '').replace('|', '\\|')[:80]] for e in examples]), '']
     # fuzz

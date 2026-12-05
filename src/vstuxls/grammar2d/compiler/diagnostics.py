@@ -1,7 +1,7 @@
 """Структурированные диагностики компилятора грамматики.
 
 Каждая диагностика имеет стабильный код (аналог кодов ошибок компилятора), серьёзность,
-положение в исходном YAML и, при возможности, «свидетеля» (пример, подтверждающий проблему).
+положение в исходном YAML и, при возможности, пример, подтверждающий проблему.
 
 Префиксы кодов:
   G  — структура грамматики (frontend / lint),
@@ -124,7 +124,7 @@ class Diagnostic:
         subj = f' [{self.subject()}]' if self.subject() else ''
         lines = [f'{where}{self.severity} {self.code}{subj}: {self.message}']
         if self.witness:
-            lines.append(f'    свидетель: {self.witness}')
+            lines.append(f'    пример: {self.witness}')
         for r in self.related:
             lines.append(f'    см. также: {r}')
         if self.hint:

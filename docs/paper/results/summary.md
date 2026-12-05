@@ -89,7 +89,7 @@
 
 ### Примеры диагностик на основной грамматике (по одной на код)
 
-| код | серьёзность | паттерн | сообщение | свидетель |
+| код | серьёзность | паттерн | сообщение | пример |
 |---|---|---|---|---|
 | GEO001 | error | lesson_frame_1_group_2h__hor_layout | ограничения по оси x несовместимы: паттерн не может совпасть | first_group.right - this.right <= 0  (расположение `first_group`: right − this.r |
 | LEX001 | warning |  | тип `teacher` делит строки с типами: `discipline`, `month_name`, `room`, `week_day`, `lesson_kind`, `teacher_with_room`, `discipline_without_teacher`, `group`,  | 'Я-    Б.  Э,' -> teacher: 0.95, discipline: 0.95 |
