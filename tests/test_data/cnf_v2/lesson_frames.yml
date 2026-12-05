@@ -33,7 +33,7 @@ patterns:
       subgroup: null  # больше не применимо, сбрасываем
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups_lab_left
         location:
           - top  # упаковано: влево + верх и низ
@@ -42,25 +42,25 @@ patterns:
           - bottom
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           left: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           left: 1+
 
     outer:
       # v2: то же через relations: hour_begin.top == this.top, hour_begin.bottom == this.bottom
-      hour_begin:  # для занятий длиной в 1 пару
+      'hour_begin':  # для занятий длиной в 1 пару
         pattern: hour_range
         location:
           margin-left: 0+  # академ. часы указаны слева
           padding-top: 0
           padding-bottom: 0
 
-      first_group:
+      'first_group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано и слева, и справа
@@ -78,7 +78,7 @@ patterns:
     size: '2+ x 3'  # перенесено с компонента discipline (v1 → v2)
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups
         location:
           - top  # упаковано: влево + верх и низ
@@ -86,22 +86,22 @@ patterns:
           - right   ###: 0..2
           - bottom: 1..3
 
-      _explicit_lesson_kind:
+      '_explicit_lesson_kind':
         pattern: lesson_kind_2h
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           top: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           top: 1+
 
     outer:
       # v2: relations: hour_begin.top == this.top, hour_begin.bottom == this.bottom
-      hour_begin:  # для занятий длиной в 1 пару
+      'hour_begin':  # для занятий длиной в 1 пару
         pattern: hour_range
         location:
           margin-left: 0+  # академ. часы указаны слева
@@ -117,7 +117,7 @@ patterns:
     size: '2+ x 6'  # перенесено с компонента discipline (v1 → v2)
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups
         location:
           - top  # упаковано: влево + верх и низ
@@ -125,28 +125,28 @@ patterns:
           - right
           - bottom: 1..6
 
-      _explicit_lesson_kind:
+      '_explicit_lesson_kind':
         pattern: lesson_kind_4h
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           top: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           top: 1+
 
     outer:
       # v2: relations: hour_begin.top == this.top; hour_end.bottom == this.bottom
-      hour_begin:
+      'hour_begin':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
           padding-top: 0
           padding-bottom: 1+
-      hour_end:
+      'hour_end':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -163,7 +163,7 @@ patterns:
     size: '2+ x 9'  # перенесено с компонента discipline (v1 → v2)
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups
         location:
           - top  # упаковано: влево + верх и низ
@@ -171,27 +171,27 @@ patterns:
           - right
           - bottom: 1..9
 
-      _explicit_lesson_kind:
+      '_explicit_lesson_kind':
         pattern: lesson_kind_6h
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           top: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           top: 1+
 
     outer:
-      hour_begin:
+      'hour_begin':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
           padding-top: 0
           padding-bottom: 1+
-      hour_end:
+      'hour_end':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -219,7 +219,7 @@ patterns:
     size: '2+ x 3'  # перенесено с компонента discipline (v1 → v2)
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups
         location:
           - top  # упаковано: влево + верх и низ
@@ -230,17 +230,17 @@ patterns:
       # _explicit_lesson_kind: pattern: lesson_kind_2h
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           top: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           top: 1+
 
     outer:
-      hour_begin:  # для занятий длиной в 1 пару
+      'hour_begin':  # для занятий длиной в 1 пару
         pattern: hour_range
         location:
           margin-left: 0+  # академ. часы указаны слева
@@ -266,7 +266,7 @@ patterns:
     size: '2+ x 6'  # перенесено с компонента discipline (v1 → v2)
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_with_groups
         location:
           - top  # упаковано: влево + верх и низ
@@ -277,31 +277,31 @@ patterns:
       # _explicit_lesson_kind: pattern: lesson_kind_4h
 
       # проверка наличия:
-      teacher:
+      'teacher':
         pattern: teacher_general
         location:
           top: 1+
-      room:
+      'room':
         pattern: room_general
         location:
           top: 1+
 
     # v1: optional + weight: -10 → в v2 секция forbid
     forbid:
-      _other_discipline:
+      '_other_discipline':
         pattern: discipline_with_groups
         precision_threshold: 0.7
         location:
           top: 2+
 
     outer:
-      hour_begin:
+      'hour_begin':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
           padding-top: 0
           padding-bottom: 1+
-      hour_end:
+      'hour_end':
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -321,7 +321,7 @@ patterns:
     extends: lesson
 
     inner:  # содержимое
-      frame:
+      'frame':
         pattern: lesson_frame
         location:
           - top  # упаковано полностью
@@ -329,18 +329,18 @@ patterns:
           - right
           - bottom
 
-      teacher:
+      'teacher':
         pattern: teacher_burst
-      room:
+      'room':
         pattern: room_burst
 
-      explicit_hours:
+      'explicit_hours':
         pattern: explicit_hours
         optional: true
-      explicit_dates:
+      'explicit_dates':
         pattern: explicit_dates_burst
         optional: true
-      lesson_kind:
+      'lesson_kind':
         pattern: lesson_kind
         optional: true
 
@@ -354,7 +354,7 @@ patterns:
     extends: lesson
 
     inner:  # содержимое
-      frame:
+      'frame':
         pattern: lesson_frame
         location:
           - top  # упаковано полностью
@@ -362,24 +362,24 @@ patterns:
           - right
           - bottom
 
-      _discipline_without_teacher:
+      '_discipline_without_teacher':
         pattern: discipline_without_teacher
-      room:
+      'room':
         pattern: room_burst
 
-      explicit_hours:
+      'explicit_hours':
         pattern: explicit_hours
         optional: true
-      explicit_dates:
+      'explicit_dates':
         pattern: explicit_dates_burst
         optional: true
-      lesson_kind:
+      'lesson_kind':
         pattern: lesson_kind
         optional: true
 
     # v1: optional + weight: -10 → в v2 секция forbid
     forbid:
-      _absent_teacher:
+      '_absent_teacher':
         pattern: teacher
         precision_threshold: 0.7
         location:

@@ -57,9 +57,9 @@ templates:
       kind: area
       description: поле «подпись — ${kind}»
       inner:
-        caption:
+        'caption':
           pattern: caption
-        value:
+        'value':
           pattern: '${kind}_value'
       # вместо ручной «опорной линии»: подпись и значение в одной строке, значение вплотную справа
       relations:
@@ -68,7 +68,7 @@ templates:
         - value.left == caption.right
       # слева от поля не должно быть другой подписи (иначе это не начало поля)
       forbid:
-        glued_caption:
+        'glued_caption':
           pattern: caption
           location: {margin-left: 0}
 
@@ -80,12 +80,12 @@ patterns:
     count_in_document: 1
     description: заголовок и столбец полей
     inner:
-      title:
+      'title':
         pattern: heading
-      body:
+      'body':
         pattern: fields
       # примечания под таблицей: от нуля до двух (квантор count разворачивается компилятором)
-      remark:
+      'remark':
         pattern: note
         count: 0..2
     relations:

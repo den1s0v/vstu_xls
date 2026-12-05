@@ -30,9 +30,9 @@ patterns:
     count_in_document: 1
 
     inner:  # содержимое
-      title:
+      'title':
         pattern: schedule_title
-      table:
+      'table':
         pattern: schedule_table
 
 
@@ -57,15 +57,15 @@ patterns:
       # На этом уровне перечисляются все внутренние данные области schedule_table.
       # Ключом (groups, datetime) является имя поля, по которому можно будет обращаться к внутреннему объекту
 
-      groups:  # << имя поля
+      'groups':  # << имя поля
         pattern: groups_header  # ссылка на другой элемент грамматики
         location: top, right  # строго прилегает к верхнему правому углу, другие углы не определены
 
-      datetime:
+      'datetime':
         pattern: weeks_calendar
         location: left, top, bottom
 
-      grid:
+      'grid':
         pattern: timetable_grid
 
 
@@ -86,7 +86,7 @@ patterns:
       # Здесь выплывает наружу последовательность формирования дерева в процессе парсинга (некоторые элементы могут быть созданы только после других).
 
     inner:  # содержимое
-      groups:
+      'groups':
         pattern_definition:
           kind: array  # массив или ряд элементов, выровненных друг относительно друга
           direction: row  #  по горизонтали (если не указать, то в любом направлении)
@@ -116,12 +116,12 @@ patterns:
     description: группа в заголовке
     kind: area
     inner:
-      group:
+      'group':
         pattern: group
         location: left, right, top, bottom  # полностью совпадает
 
     outer:
-      _groups_header:
+      '_groups_header':
         pattern: groups_header
         location:
           left-padding: 0-
@@ -140,7 +140,7 @@ patterns:
       borders: left, top, bottom  # должны быть указанные границы с линиями
 
     inner:  # содержимое
-      month_names:
+      'month_names':
         pattern_definition:
           kind: array  # массив (ряд)
           direction: row
@@ -151,7 +151,7 @@ patterns:
           - left: 0..1   # слева и справа может
           - right: 0..2  # отстоять на 0..2 ячеек (внутрь)
 
-      weeks:
+      'weeks':
         pattern_definition:
           kind: array  # массив (ряд) элементов,
           direction: column  #  выровненных по вертикали
@@ -180,7 +180,7 @@ patterns:
       borders: all
 
     inner:  # содержимое
-      _days:
+      '_days':
         pattern_definition:
           kind: array  # массив (ряд)
           direction: column
@@ -202,14 +202,14 @@ patterns:
       borders: all
 
     inner:  # содержимое
-      week_day:
+      'week_day':
         pattern: week_day
         location: top, bottom
 
-      month_days:
+      'month_days':
         pattern: month_days
 
-      hours:
+      'hours':
         pattern_definition:
           kind: array-in-context
           description: столбец с указанием пар (академ. часов)
@@ -229,14 +229,14 @@ patterns:
     kind: area
 
     inner:  # содержимое
-      hour_range:
+      'hour_range':
         pattern_definition:
           kind: cell
           size: 1 x 2+
           content_type: hour_range
 
     outer:  # ограничения на контекст (!!)
-      week_day:
+      'week_day':
         pattern: week_day
         location: left  # слева находится день недели
 
@@ -246,7 +246,7 @@ patterns:
     kind: area
 
     inner: # содержимое
-      month_days:
+      'month_days':
         pattern_definition:
           kind: array
           item_pattern: month_day
@@ -254,7 +254,7 @@ patterns:
           gap: 5-
 
     outer:  # ограничения на контекст (!!)
-      _week_day:
+      '_week_day':
         pattern: week_day
         location:
           right: '*'  # справа находится день недели
@@ -265,18 +265,18 @@ patterns:
     kind: area
 
     inner:  # содержимое
-      month_day:
+      'month_day':
         pattern_definition:
           kind: cell
           size: 1 x 2+
           content_type: month_day
 
     outer:  # ограничения на контекст (!!)
-      week_day:
+      'week_day':
         pattern: week_day
         location:
           right: '*..*'  # справа находится день недели
-      month_name:
+      'month_name':
         pattern: month_name
         location: top  # сверху написано название месяца
 
@@ -315,7 +315,7 @@ patterns:
     extends: discipline_for_lesson
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline
         precision_threshold: 0.5
         location:
@@ -324,7 +324,7 @@ patterns:
           - right
           - bottom
     outer:
-      _group:
+      '_group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # строго ниже группы
@@ -362,7 +362,7 @@ patterns:
     extends: discipline_with_groups  # string or list is supported.
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_for_lesson
         precision_threshold: 0.5
         location:
@@ -371,20 +371,20 @@ patterns:
           - right
           - bottom
     outer:
-      first_group:
+      'first_group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и слева
           - padding-left: 0
           - padding-right: 0+
-      last_group:
+      'last_group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и справа
           - padding-left: 0+
           - padding-right: 0
 
-      hour_begin:  # проверка на выровненность с началом академ. часа
+      'hour_begin':  # проверка на выровненность с началом академ. часа
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -398,7 +398,7 @@ patterns:
     extends: discipline_with_groups
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_for_lesson
         precision_threshold: 0.5
         location:
@@ -407,14 +407,14 @@ patterns:
           - right
           - bottom
     outer:
-      group:
+      'group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и по бокам
           - padding-left: 0
           - padding-right: 0
 
-      hour_begin:  # проверка на выровненность с началом академ. часа
+      'hour_begin':  # проверка на выровненность с началом академ. часа
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -431,7 +431,7 @@ patterns:
       subgroup: left
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_for_lesson
         precision_threshold: 0.5
         location:
@@ -440,14 +440,14 @@ patterns:
           - right
           - bottom
     outer:
-      group:
+      'group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и слева
           - padding-left: 0
           - padding-right: -4..-1
 
-      hour_begin:  # проверка на выровненность с началом академ. часа
+      'hour_begin':  # проверка на выровненность с началом академ. часа
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -463,7 +463,7 @@ patterns:
     #   subgroup: left
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern_definition:
           kind: array
           size: '1 x 3'
@@ -495,14 +495,14 @@ patterns:
           - right
           - bottom
     outer:
-      group:
+      'group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и слева
           - padding-left: 0
           - padding-right: -4..-1
 
-      hour_begin:  # проверка на выровненность с началом академ. часа
+      'hour_begin':  # проверка на выровненность с началом академ. часа
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
@@ -517,7 +517,7 @@ patterns:
       subgroup: right
 
     inner:  # содержимое
-      discipline:
+      'discipline':
         pattern: discipline_for_lesson
         precision_threshold: 0.5
         location:
@@ -526,14 +526,14 @@ patterns:
           - right
           - bottom
     outer:
-      group:
+      'group':
         pattern: group_in_header
         location:
           - margin-top: 0+  # упаковано сверху и справа
           - padding-left: -4..-1
           - padding-right: 0
 
-      hour_begin:  # проверка на выровненность с началом академ. часа
+      'hour_begin':  # проверка на выровненность с началом академ. часа
         pattern: hour_range
         location:
           left: 0+  # академ. часы указаны слева
