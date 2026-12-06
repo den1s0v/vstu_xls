@@ -49,7 +49,7 @@ cell_types:
 
 # Один шаблон вместо двух почти одинаковых паттернов (копипаста в v1).
 templates:
-  field:
+  'field':
     name: 'field_${kind}'
     params:
       kind: [text, number]
