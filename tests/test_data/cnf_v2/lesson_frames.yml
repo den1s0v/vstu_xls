@@ -6,7 +6,7 @@ patterns:
 
   # v2: kind: alt + one_of по lesson_frame_1_group_*; overlap → policies.lesson_frame
   lesson_frame:
-    description: обощённая обёртка над местом, в котором размещается занятие
+    description: обобщённая обёртка над местом, в котором размещается занятие
     kind: general
     overlap:
       mode: partial
@@ -24,13 +24,13 @@ patterns:
   lesson_frame_1_group_2h__hor_layout:
     description: занятие на одну группу и на 1 пару (2 ак. часа), горизонтальное расположение (как ИН. ЯЗ.)
     kind: area
-    # v2: policies.…exclusive: false
-    allows_overlapping: true
     extends: lesson_frame
     # v1 size компонента discipline перенесён на паттерн (в v2 size компонента — размер самого компонента)
     size: '1 x 3'
     static_data:
       subgroup: null  # больше не применимо, сбрасываем
+    policies:
+      exclusive: false
 
     inner:  # содержимое
       'discipline':
@@ -41,7 +41,7 @@ patterns:
           - right: 1..4
           - bottom
 
-      # проверка наличия:
+    require:  # проверка наличия:
       'teacher':
         pattern: teacher_general
         location:

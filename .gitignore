@@ -8,6 +8,7 @@ __pycache__/
 tests/test_data/debug/
 materials/vstu-reference-tables
 data/
+latex/
 
 # C extensions
 *.so
