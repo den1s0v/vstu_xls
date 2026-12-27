@@ -10,7 +10,7 @@
 Это эвристика-предупреждение: доказать взаимную исключаемость в общем случае нельзя.
 
 Правило выбора считается заданным, если у альтернатив разные `priority`, одна вытесняет другую
-(`prefer_over`, синоним `prefer`),
+(`prefer_over`, синоним `prefer`), пара связана `extends` (потомок вытесняет предка по умолчанию),
 либо у точки выбора включено разрешение накладок (`overlap`, режим не `none`).
 
 Диагностики: AMB001 (правила нет), AMB002 (правило есть — информация), POL001 (`allows_overlapping`),
@@ -22,6 +22,7 @@ from __future__ import annotations
 from vstuxls.grammar2d.compiler.diagnostics import DiagnosticReport, Severity
 from vstuxls.grammar2d.compiler.geometry import GeometryAnalyzer
 from vstuxls.grammar2d.compiler.ir import GrammarIR, PatternIR, PKind
+from vstuxls.grammar2d.compiler.selection import extends_resolution
 
 
 def leaf_signature(ir: GrammarIR, name: str, memo: dict[str, frozenset[str]] | None = None,
@@ -88,6 +89,9 @@ def resolution_of(ir: GrammarIR, point: PatternIR, a: str, b: str) -> str | None
     if b in pa.prefer or a in pb.prefer:
         winner, loser = (a, b) if b in pa.prefer else (b, a)
         return f'prefer_over ({winner} вытесняет {loser})'
+    ext = extends_resolution(ir, a, b)
+    if ext is not None:
+        return ext
     for owner in (point, ir[a], ir[b]):
         ov = owner.policy.overlap
         if ov is not None and ov.decides():
@@ -132,6 +136,7 @@ def analyze_ambiguity(ir: GrammarIR, report: DiagnosticReport) -> None:
                 witness=f'`{a}` и `{b}` имеют общие обязательные типы ячеек: {sorted(shared)}; '
                         f'размеры пересекаются',
                 hint='задайте `priority` или `prefer_over` в политике альтернатив, либо `overlap` у точки выбора; '
+                     'для пары «база + её `extends`» правило есть по умолчанию (потомок вытесняет предка); '
                      'если ветки различаются структурой — добавьте различающий `require`/`forbid` или `size`',
             )
         if resolved:

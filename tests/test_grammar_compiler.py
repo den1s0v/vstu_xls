@@ -13,7 +13,8 @@ from pathlib import Path
 from vstuxls.converters.text import TxtGrid
 from vstuxls.geom2d import open_range
 from vstuxls.grammar2d.compiler import compile_grammar
-from vstuxls.grammar2d.compiler.engine import Engine
+from vstuxls.grammar2d.compiler.engine import Engine, NMatch
+from vstuxls.grammar2d.compiler.selection import apply_priorities
 from vstuxls.grammar2d.compiler.stn import STN
 
 DATA = Path(__file__).parent / 'test_data'
@@ -226,6 +227,92 @@ class AmbiguityTestCase(unittest.TestCase):
               cb: {kind: cell, content_type: tb}
             """)
         self.assertNotIn('AMB001', codes(r))
+
+
+class ExtendsPriorityTestCase(unittest.TestCase):
+    _AREA_EXTENDS = """
+        patterns:
+          root:
+            kind: area
+            root: true
+            inner:
+              x: {pattern: base}
+          base:
+            kind: area
+            inner:
+              c: {pattern: leaf}
+          leaf: {kind: cell, content_type: ta}
+          child:
+            kind: area
+            extends: base
+            inner:
+              c: {pattern: leaf}
+        """
+
+    def test_child_extends_base_resolves_ambiguity(self):
+        r = compile_text(self._AREA_EXTENDS)
+        self.assertNotIn('AMB001', codes(r))
+        self.assertIn('AMB002', codes(r))
+
+    def test_base_higher_priority_overrides_extends_default(self):
+        r = compile_text(self._AREA_EXTENDS.rstrip() + """
+
+        policies:
+          base:
+            priority: 1
+        """)
+        self.assertEqual(1, r.ir['base'].policy.priority)
+        box = (0, 0, 2, 2)
+        parent = NMatch('base', box, 1.0)
+        child = NMatch('child', box, 1.0)
+        kept = apply_priorities(r.ir, [parent, child])
+        self.assertEqual(['base'], [m.pattern for m in kept])
+
+    def test_base_prefer_over_child_overrides_extends_default(self):
+        r = compile_text(self._AREA_EXTENDS.rstrip() + """
+
+        policies:
+          base:
+            prefer_over: [child]
+        """)
+        self.assertEqual(['child'], r.ir['base'].policy.prefer)
+        box = (0, 0, 2, 2)
+        parent = NMatch('base', box, 1.0)
+        child = NMatch('child', box, 1.0)
+        kept = apply_priorities(r.ir, [parent, child])
+        self.assertEqual(['base'], [m.pattern for m in kept])
+
+    def test_sibling_extenders_still_ambiguous_without_policy(self):
+        r = compile_text("""
+            patterns:
+              root:
+                kind: area
+                root: true
+                inner:
+                  x: {pattern: gen}
+              gen:
+                kind: general
+              ext_a:
+                kind: area
+                extends: gen
+                inner:
+                  c: {pattern: leaf}
+              ext_b:
+                kind: area
+                extends: gen
+                inner:
+                  c: {pattern: leaf}
+              leaf: {kind: cell, content_type: ta}
+            """)
+        self.assertIn('AMB001', codes(r))
+
+    def test_apply_priorities_child_evicts_parent_on_same_box(self):
+        r = compile_text(self._AREA_EXTENDS, lexical=False, ambiguity=False, geometry=False)
+        box = (0, 0, 2, 2)
+        parent = NMatch('base', box, 1.0)
+        child = NMatch('child', box, 1.0)
+        kept = apply_priorities(r.ir, [parent, child])
+        self.assertEqual(['child'], [m.pattern for m in kept])
 
 
 class FrontendV2TestCase(unittest.TestCase):

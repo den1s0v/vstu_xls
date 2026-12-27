@@ -3,6 +3,7 @@
 Матчер строит *все согласованные* совпадения (структура). Здесь, отдельно, применяются:
 
 * `priority` / `prefer_over` (синоним `prefer`) — между кандидатами **разных** паттернов одной точки выбора, если они перекрываются;
+* по умолчанию **потомок `extends` вытесняет предка** при перекрытии, если явная политика пары не решила иначе;
 * `overlap` — между кандидатами (режимы `full` — вложение с общим началом, `partial` — любое перекрытие),
   критерии `area|width|height|precision` + `max|min`, по порядку;
 * `exclusive_candidates` — может ли совпадение паттерна перекрываться с другими в одном разборе
@@ -79,15 +80,50 @@ def resolve_overlaps(matches: list, mode: str, criteria: list[tuple[str, str]]) 
     return [m for k, m in enumerate(matches) if k not in dead]
 
 
+def _explicit_beats(loser: str, winner: str, loser_pol, winner_pol) -> bool:
+    """`winner` вытесняет `loser` по `priority` / `prefer_over`."""
+    if winner_pol.priority > loser_pol.priority:
+        return True
+    return loser in winner_pol.prefer and winner not in loser_pol.prefer
+
+
+def _extends_beats(ir: GrammarIR, loser: str, winner: str, loser_pol, winner_pol) -> bool:
+    """Потомок `winner` вытесняет предка `loser`, если политика пары не отдала победу предку."""
+    if loser not in ir.bases(winner):
+        return False
+    if loser_pol.priority > winner_pol.priority:
+        return False
+    if winner in loser_pol.prefer:
+        return False
+    if loser in winner_pol.prefer and winner not in loser_pol.prefer:
+        return False
+    return True
+
+
+def _evicts(ir: GrammarIR, winner: str, loser: str, winner_pol, loser_pol) -> bool:
+    return _explicit_beats(loser, winner, loser_pol, winner_pol) or _extends_beats(
+        ir, loser, winner, loser_pol, winner_pol)
+
+
+def extends_resolution(ir: GrammarIR, a: str, b: str) -> str | None:
+    """Правило выбора по умолчанию для пары предок/потомок (после учёта равного `priority` и `prefer`)."""
+    pa, pb = ir[a].policy, ir[b].policy
+    if a in ir.bases(b):
+        if pa.priority > pb.priority or b in pa.prefer:
+            return None
+        return f'extends (`{b}` вытесняет `{a}`)'
+    if b in ir.bases(a):
+        if pb.priority > pa.priority or a in pb.prefer:
+            return None
+        return f'extends (`{a}` вытесняет `{b}`)'
+    return None
+
+
 def apply_priorities(ir: GrammarIR, matches: list) -> list:
-    """Вытеснение между разными паттернами: выше `priority` или `prefer_over`, если боксы перекрываются."""
+    """Вытеснение между разными паттернами: `priority`, `prefer_over`, наследование `extends`."""
     if len(matches) < 2:
         return list(matches)
-    pols = {}
-    for m in matches:
-        pols.setdefault(m.pattern, ir[m.pattern].policy)
-    if len({p.priority for p in pols.values()}) <= 1 and not any(p.prefer for p in pols.values()):
-        return list(matches)
+    pols = {m.pattern: ir[m.pattern].policy for m in matches}
     out = []
     for m in matches:
         pm = pols[m.pattern]
@@ -96,7 +132,7 @@ def apply_priorities(ir: GrammarIR, matches: list) -> list:
             if o is m or o.pattern == m.pattern or not overlaps(o.box, m.box):
                 continue
             po = pols[o.pattern]
-            if po.priority > pm.priority or m.pattern in po.prefer and o.pattern not in pm.prefer:
+            if _evicts(ir, o.pattern, m.pattern, po, pm):
                 beaten = True
                 break
         if not beaten:
