@@ -60,6 +60,10 @@ class GrammarReferenceDocTest(unittest.TestCase):
     def test_policy_keys(self):
         self._assert_keys_documented(POLICY_KEYS, 'POLICY_KEYS')
 
+    def test_cell_type_canonical_aliases_documented(self):
+        for key in ('evicted_by', 'except', 'prefer_over', 'prefer'):
+            self.assertIn(f'`{key}`', self.text, f'в справочнике нет `{key}`')
+
     def test_diagnostic_codes(self):
         missing = sorted(code for code in CODES if f'`{code}`' not in self.text)
         self.assertEqual(

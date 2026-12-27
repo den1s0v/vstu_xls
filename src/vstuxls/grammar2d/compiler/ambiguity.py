@@ -9,11 +9,12 @@
 есть общий обязательный терминал (тот же тип ячейки или типы, имеющие общие строки).
 Это эвристика-предупреждение: доказать взаимную исключаемость в общем случае нельзя.
 
-Правило выбора считается заданным, если у альтернатив разные `priority`, одна вытесняет другую (`prefer`),
+Правило выбора считается заданным, если у альтернатив разные `priority`, одна вытесняет другую
+(`prefer_over`, алиас `prefer`),
 либо у точки выбора включено разрешение накладок (`overlap`, режим не `none`).
 
 Диагностики: AMB001 (правила нет), AMB002 (правило есть — информация), POL001 (`allows_overlapping`),
-POL005 (цикл в `prefer`).
+POL005 (цикл в `prefer_over`).
 """
 
 from __future__ import annotations
@@ -86,7 +87,7 @@ def resolution_of(ir: GrammarIR, point: PatternIR, a: str, b: str) -> str | None
         return f'priority ({a}: {pa.priority}, {b}: {pb.priority})'
     if b in pa.prefer or a in pb.prefer:
         winner, loser = (a, b) if b in pa.prefer else (b, a)
-        return f'prefer ({winner} вытесняет {loser})'
+        return f'prefer_over ({winner} вытесняет {loser})'
     for owner in (point, ir[a], ir[b]):
         ov = owner.policy.overlap
         if ov is not None and ov.decides():
@@ -130,7 +131,7 @@ def analyze_ambiguity(ir: GrammarIR, report: DiagnosticReport) -> None:
                 pattern=point.name, loc=point.loc,
                 witness=f'`{a}` и `{b}` имеют общие обязательные типы ячеек: {sorted(shared)}; '
                         f'размеры пересекаются',
-                hint='задайте `priority` или `prefer` в политике альтернатив, либо `overlap` у точки выбора; '
+                hint='задайте `priority` или `prefer_over` в политике альтернатив, либо `overlap` у точки выбора; '
                      'если ветки различаются структурой — добавьте различающий `require`/`forbid` или `size`',
             )
         if resolved:
@@ -153,13 +154,13 @@ def _check_policies(ir: GrammarIR, report: DiagnosticReport) -> None:
                        pattern=p.name, loc=pol.loc if pol.loc else p.loc,
                        hint='если кандидаты действительно могут перекрываться (напр., элементы разных строк '
                             'массива), опишите это массивом/alt; иначе включите `overlap` и уберите флаг')
-    # циклы в prefer
+    # циклы в prefer_over
     graph = {n: [t for t in p.policy.prefer if t in ir] for n, p in ir.patterns.items()}
     from vstuxls.grammar2d.compiler.lint import _find_cycle_path, _sccs
     for comp in _sccs(graph):
         if len(comp) > 1 or comp[0] in graph.get(comp[0], ()):
             path = _find_cycle_path(graph, set(comp))
-            report.add('POL005', 'prefer образует цикл: ' + ' -> '.join(path), pattern=comp[0],
+            report.add('POL005', 'prefer_over образует цикл: ' + ' -> '.join(path), pattern=comp[0],
                        loc=ir[comp[0]].policy.loc or ir[comp[0]].loc)
 
 

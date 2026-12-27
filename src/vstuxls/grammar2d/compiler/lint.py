@@ -42,7 +42,7 @@ def _check_references(ir: GrammarIR, report: DiagnosticReport) -> None:
                            hint=_did_you_mean(m, ir))
         for target in p.policy.prefer:
             if target not in ir:
-                report.add('POL002', f'`prefer` ссылается на неизвестный паттерн `{target}`', pattern=p.name,
+                report.add('POL002', f'`prefer_over` ссылается на неизвестный паттерн `{target}`', pattern=p.name,
                            loc=p.policy.loc)
 
 
@@ -175,7 +175,7 @@ def _check_cell_types(ir: GrammarIR, report: DiagnosticReport) -> None:
                            hint=_did_you_mean_ct(p.content_type, ir))
             else:
                 used.add(p.content_type)
-    # Тип, на который ссылается `except` другого типа, тоже считается используемым.
+    # Тип, на который ссылается `evicted_by` (алиас `except`) другого типа, тоже считается используемым.
     for ct in ir.cell_types.values():
         used.update(t for t in ct.except_types if t in ir.cell_types)
     for name, ct in ir.cell_types.items():
@@ -183,7 +183,7 @@ def _check_cell_types(ir: GrammarIR, report: DiagnosticReport) -> None:
             report.add('G007', f'тип ячейки `{name}` не используется ни одним терминалом', loc=ct.loc)
         for t in ct.except_types:
             if t not in ir.cell_types:
-                report.add('G008', f'`except` типа `{name}` ссылается на неизвестный тип `{t}`', loc=ct.loc)
+                report.add('G008', f'`evicted_by` типа `{name}` ссылается на неизвестный тип `{t}`', loc=ct.loc)
 
 
 def _did_you_mean_ct(name: str, ir: GrammarIR) -> str | None:

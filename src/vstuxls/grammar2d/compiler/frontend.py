@@ -38,7 +38,8 @@ OVERLAP_ORDERS = ('max', 'min')
 PATTERN_KEYS = {
     'kind', 'description', 'root', 'count_in_document', 'size', 'style', 'extends', 'static_data',
     'inner', 'outer', 'require', 'forbid', 'relations',
-    'confidence', 'precision_threshold', 'overlap', 'allows_overlapping', 'priority', 'prefer', 'cost', 'policy',
+    'confidence', 'precision_threshold', 'overlap', 'allows_overlapping', 'priority', 'prefer', 'prefer_over',
+    'cost', 'policy',
     'content_type',
     'item_pattern', 'direction', 'item_count', 'gap', 'allow_breakdown', 'distance_kind', 'index_items', 'align',
     'one_of', 'template', 'args', 'inner_space_transparent', '_origin',
@@ -48,7 +49,7 @@ COMPONENT_KEYS = {
     'count', 'description',
 }
 POLICY_KEYS = {'confidence', 'precision_threshold', 'overlap', 'allows_overlapping', 'exclusive',
-               'priority', 'prefer', 'cost'}
+               'priority', 'prefer', 'prefer_over', 'cost'}
 ROOT_KEYS = {
     'grammar', 'root', 'target_mode', 'cell_types', 'cell_types_filepath', 'include_grammars', 'import',
     'patterns', 'templates', 'policies',
@@ -195,6 +196,38 @@ class _Frontend:
                             pattern=name, loc=loc, related=[f'предыдущее определение: {loc_of(prev)}'])
         self.raw_patterns[name] = raw  # type: ignore[assignment]
 
+    def _name_list(self, value: Any) -> list[str]:
+        if value is None:
+            return []
+        if isinstance(value, str):
+            return [value]
+        return [str(x) for x in value]
+
+    def _pick_alias(
+        self,
+        src: dict,
+        canonical: str,
+        alias: str,
+        *,
+        loc,
+        pattern: str | None = None,
+    ) -> Any:
+        """Значение канонического ключа или алиаса; G017, если заданы оба. None — ключей нет."""
+        has_c = canonical in src
+        has_a = alias in src
+        if has_c and has_a:
+            self.report.add(
+                'G017',
+                f'нельзя одновременно указывать `{canonical}` и `{alias}`',
+                pattern=pattern,
+                loc=loc,
+            )
+        if has_c:
+            return src[canonical]
+        if has_a:
+            return src[alias]
+        return None
+
     # ------------------------------------------------------------------ типы ячеек
     def _load_cell_types(self, items: Any, file_name: str) -> None:
         if not isinstance(items, list):
@@ -215,7 +248,10 @@ class _Frontend:
                     update_content=spec.get('update_content'),
                     loc=loc,
                     priority=int(spec.get('priority', 0) or 0),
-                    except_types=[str(x) for x in (spec.get('except') or [])],
+                    except_types=self._name_list(self._pick_alias(
+                        spec, 'evicted_by', 'except',
+                        loc=loc_of(spec, 'evicted_by' if 'evicted_by' in spec else 'except', loc),
+                    )),
                     examples=[str(x) for x in (spec.get('examples') or [])],
                 )
                 plist = spec.get('patterns') or []
@@ -432,9 +468,12 @@ class _Frontend:
                 except (TypeError, ValueError):
                     self.report.add('G006', f'priority `{src["priority"]!r}` не целое', pattern=name,
                                     loc=loc_of(src, 'priority'))
-            if 'prefer' in src:
-                pref = src['prefer']
-                pol.prefer = [str(pref)] if isinstance(pref, str) else [str(x) for x in (pref or [])]
+            if 'prefer_over' in src or 'prefer' in src:
+                pref = self._pick_alias(
+                    src, 'prefer_over', 'prefer', pattern=name,
+                    loc=loc_of(src, 'prefer_over' if 'prefer_over' in src else 'prefer', loc),
+                )
+                pol.prefer = self._name_list(pref)
             if 'cost' in src:
                 try:
                     pol.cost = float(src['cost'])

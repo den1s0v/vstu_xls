@@ -25,7 +25,7 @@
 Диалект **v2** отделяет:
 
 1. **структуру** — множество допустимых разборов (геометрия + типы ячеек);
-2. **политику** — что выбрать среди разборов (`priority`, `prefer`, `overlap`, `confidence`).
+2. **политику** — что выбрать среди разборов (`priority`, `prefer_over` / алиас `prefer`, `overlap`, `confidence`).
 
 Порядок поиска выводит планировщик из STN; «опорные линии» в голове автора больше не нужны.
 
@@ -66,8 +66,8 @@ vstuxls-grammar fuzz path/to/grammar.yml --count 20
 | Противоречия: «матчер ничего не нашёл» | `check` / `explain`: GEO001 с примером-циклом |
 | `weight: -10` ≈ «не должно быть» | секция `forbid` |
 | `general` + `extends` = и иерархия, и альтернатива | чистое `kind: alt` + `one_of` |
-| Политика смешана со структурой | структура vs `policies:` / `priority` / `prefer` / `overlap` |
-| Lookahead в регулярках | `priority` / `except` у типа ячейки |
+| Политика смешана со структурой | структура vs `policies:` / `priority` / `prefer_over` / `overlap` |
+| Lookahead в регулярках | `priority` / `evicted_by` (алиас `except`) у типа ячейки |
 
 Семантика грамматики — *множество всех согласованных разборов*. Выбор подмножества
 («лучшие», без накладок) — слой политики, не геометрия.
@@ -231,7 +231,7 @@ field_number:
   kind: area
   confidence: 0.95
   priority: 1
-  prefer: [field_text]
+  prefer_over: [field_text]
   overlap:
     mode: partial
     resolution: ['height-min', 'width-max', 'precision-max']
@@ -241,7 +241,7 @@ policies:
   field_number:
     confidence: 0.95
     priority: 1
-    prefer: [field_text]
+    prefer_over: [field_text]
     exclusive: true          # бывший allows_overlapping: false
 ```
 
@@ -252,7 +252,7 @@ policies:
 | `allows_overlapping: true` | `exclusive: false` (или оставить флаг — фронтенд понимает оба) |
 | `allows_overlapping: false` | `exclusive: true` (по умолчанию) |
 | жадная фильтрация, чтобы «не съело» | не нужна: движок собирает разборы, политика выбирает |
-| ручной lookahead в regex | у типа ячейки: `priority`, `except: [other_type]` |
+| ручной lookahead в regex | у типа ячейки: `priority`, `evicted_by: [other_type]` (алиас `except`) |
 
 Неоднозначные альтернативы без правила выбора — **AMB001**;
 с правилом — **AMB002** (info).
@@ -288,7 +288,7 @@ include_grammars: [lesson_frames.yml]
 3. Перенести component-`size` на паттерны (см. 4.1); убедиться, что `check` без GEO001.
 4. Заменить `weight: -N` на `forbid`; явные альтернативы — на `alt`.
 5. Где «приклеить A к B» читалось только из порядка матчинга — добавить `relations`.
-6. Вынести `confidence` / `priority` / `prefer` / `overlap` в `policies:`.
+6. Вынести `confidence` / `priority` / `prefer_over` / `overlap` в `policies:`.
 7. Убрать копипасту через `templates`.
 8. `explain PATTERN` — сверить вычисленные размеры и окна.
 9. `fuzz --pattern PATTERN` — самопроверка (на сложных паттернах вроде
@@ -306,8 +306,8 @@ include_grammars: [lesson_frames.yml]
 | **G020** | v1: `size` компонента = размер родителя | перенести `size` на паттерн |
 | **POL004** | отрицательный вес вместо forbid | секция `forbid` |
 | **POL001** | `allows_overlapping` откладывает конфликт | явный `overlap` / `alt` / array; убрать флаг, если он был костылём |
-| **AMB001** | альтернативы могут совпасть без правила | `priority` / `prefer` / `overlap` |
-| **LEX001** | типы ячеек делят строки | `priority` / `except` у типа или оставить, если различает структура |
+| **AMB001** | альтернативы могут совпасть без правила | `priority` / `prefer_over` / `overlap` |
+| **LEX001** | типы ячеек делят строки | `priority` / `evicted_by` у типа или оставить, если различает структура |
 | **GEO001** | противоречивые location/size/relations | ослабить диапазон или сделать компонент optional |
 | **G002 / G003 / G012** | битые ссылки, циклы | починить до смены диалекта |
 | **G016** | ошибка шаблона | проверить `name`/`body`/`params` и `${…}` |
@@ -400,7 +400,7 @@ policies:
 * Постепенный перенос: новый файл с `grammar: 2` + `import` старых фрагментов
   (учтите: флаг диалекта глобальный для сессии загрузки — при смешении
   файлов с `grammar: 2` и без него доминирует v2-семантика `size`).
-* Регулярки `cell_types` — достаточно добавить `priority`/`except` там,
+* Регулярки `cell_types` — достаточно добавить `priority`/`evicted_by` там,
   где `LEX001` реально мешает, а не переписывать все паттерны.
 
 ---
@@ -417,6 +417,6 @@ count: a..b                         # квантор компонента
 align: start|end|both|none          # массивы
 templates: + ${expr}                # анти-копипаста
 policies:                           # выбор разбора отдельно
-priority / except у cell_type       # вместо lookahead
+priority / evicted_by у cell_type   # вместо lookahead; алиас `except`
 check → explain → fuzz → diff       # конвейер уверенности
 ```

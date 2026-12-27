@@ -261,6 +261,106 @@ class FrontendV2TestCase(unittest.TestCase):
         self.assertIsNotNone(r.ir['root'].size)
 
 
+class AliasKeysTestCase(unittest.TestCase):
+    def test_evicted_by_parses_into_except_types(self):
+        r = compile_text("""
+            cell_types:
+              - teacher:
+                  evicted_by: [discipline]
+                  patterns: [{confidence: 1.0, pattern: 'Иванов', pattern_syntax: plain}]
+              - discipline:
+                  patterns: [{confidence: 1.0, pattern: 'Математика', pattern_syntax: plain}]
+            patterns:
+              root:
+                kind: area
+                root: true
+                inner:
+                  x: {pattern: t}
+              t: {kind: cell, content_type: teacher}
+              d: {kind: cell, content_type: discipline}
+            """, types=False)
+        self.assertNotIn('G017', codes(r))
+        self.assertEqual(['discipline'], r.ir.cell_types['teacher'].except_types)
+
+    def test_except_alias_still_parses(self):
+        r = compile_text("""
+            cell_types:
+              - teacher:
+                  except: [discipline]
+                  patterns: [{confidence: 1.0, pattern: 'Иванов', pattern_syntax: plain}]
+              - discipline:
+                  patterns: [{confidence: 1.0, pattern: 'Математика', pattern_syntax: plain}]
+            patterns:
+              root: {kind: cell, content_type: teacher, root: true}
+              d: {kind: cell, content_type: discipline}
+            """, types=False)
+        self.assertEqual(['discipline'], r.ir.cell_types['teacher'].except_types)
+
+    def test_evicted_by_and_except_together_is_g017(self):
+        r = compile_text("""
+            cell_types:
+              - teacher:
+                  evicted_by: [discipline]
+                  except: [discipline]
+                  patterns: [{confidence: 1.0, pattern: 'Иванов', pattern_syntax: plain}]
+              - discipline:
+                  patterns: [{confidence: 1.0, pattern: 'Математика', pattern_syntax: plain}]
+            patterns:
+              root: {kind: cell, content_type: teacher, root: true}
+              d: {kind: cell, content_type: discipline}
+            """, types=False)
+        self.assertIn('G017', codes(r))
+        self.assertEqual(['discipline'], r.ir.cell_types['teacher'].except_types)
+
+    def test_prefer_over_parses_into_policy_prefer(self):
+        r = compile_text("""
+            patterns:
+              root:
+                kind: alt
+                root: true
+                one_of: [teacher, room]
+              teacher: {kind: cell, content_type: ta}
+              room: {kind: cell, content_type: tb}
+            policies:
+              teacher:
+                prefer_over: [room]
+            """)
+        self.assertNotIn('G017', codes(r))
+        self.assertEqual(['room'], r.ir['teacher'].policy.prefer)
+
+    def test_prefer_alias_still_parses(self):
+        r = compile_text("""
+            patterns:
+              root:
+                kind: alt
+                root: true
+                one_of: [teacher, room]
+              teacher: {kind: cell, content_type: ta}
+              room: {kind: cell, content_type: tb}
+            policies:
+              teacher:
+                prefer: [room]
+            """)
+        self.assertEqual(['room'], r.ir['teacher'].policy.prefer)
+
+    def test_prefer_over_and_prefer_together_is_g017(self):
+        r = compile_text("""
+            patterns:
+              root:
+                kind: alt
+                root: true
+                one_of: [teacher, room]
+              teacher: {kind: cell, content_type: ta}
+              room: {kind: cell, content_type: tb}
+            policies:
+              teacher:
+                prefer_over: [room]
+                prefer: [room]
+            """)
+        self.assertIn('G017', codes(r))
+        self.assertEqual(['room'], r.ir['teacher'].policy.prefer)
+
+
 class EngineTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

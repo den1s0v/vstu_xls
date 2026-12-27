@@ -88,7 +88,7 @@ CODES: dict[str, tuple[Severity, str]] = {
     'POL002': (Severity.WARNING, 'политика ссылается на неизвестный паттерн'),
     'POL003': (Severity.INFO, 'политика совпадает со значением по умолчанию'),
     'POL004': (Severity.WARNING, 'отрицательный вес вместо forbid'),
-    'POL005': (Severity.ERROR, 'циклическая цепочка prefer'),
+    'POL005': (Severity.ERROR, 'циклическая цепочка prefer_over'),
     # --- покрытие ---
     'COV001': (Severity.WARNING, 'непокрытые непустые ячейки'),
 }

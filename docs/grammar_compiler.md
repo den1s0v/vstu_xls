@@ -17,7 +17,7 @@ YAML (v1/v2) ─► frontend ─► IR ─► lint ─► geometry (STN) ─► 
 uv run vstuxls-grammar check   cnf/grammar_root.yml [--json] [--strict] [--min-severity warning]
                                                      [--no-geometry] [--no-lexical] [--no-ambiguity]
 uv run vstuxls-grammar explain cnf/grammar_root.yml frame_based_lesson   # вычисленные размеры, окна, порядок join
-uv run vstuxls-grammar policies cnf/grammar_root.yml                     # политика выбора (priority/prefer/overlap) по паттернам
+uv run vstuxls-grammar policies cnf/grammar_root.yml                     # политика выбора (priority/prefer_over/overlap) по паттернам
 uv run vstuxls-grammar match   cnf/grammar_root.yml table.xlsx [--all]   # новый движок на таблице
 uv run vstuxls-grammar diff    cnf/grammar_root.yml table.xlsx           # сверка нового движка со старым матчером
 uv run vstuxls-grammar fuzz    cnf/grammar_root.yml [--pattern P] [--count N] [--seed S]
@@ -46,8 +46,8 @@ roots = Engine(result.ir).run(grid).roots           # grid — ExcelGrid / TxtGr
 | ----------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Структура (`lint.py`)               | G001–G020                     | неизвестный `kind`/ключ (с подсказкой «возможно, имелось в виду…»), битые ссылки, циклы зависимостей и `extends`, недостижимые и непродуктивные паттерны, неиспользуемые типы ячеек, корень, шаблоны, импорт; `G020` — v1-трактовка `size` компонента |
 | Геометрия (`geometry.py`, `stn.py`) | GEO001–GEO006                 | `location/size/gap/relations` переводятся в два STN (оси x и y); отрицательный цикл = **противоречие** (пример — цепочка ограничений и сумма < 0); замыкание даёт неявные границы и избыточные ограничения; вычисленный размер паттерна               |
-| Лексика (`celltypes.py`)            | LEX001–LEX005                 | регулярки `cell_types` порождают строки-примеры; общая строка у двух типов = `LEX001`; недостижимый паттерн типа = `LEX003`; пример, не узнаваемый своим типом = `LEX005`. Вместо ручных lookahead — `priority`/`except` у типа                       |
-| Неоднозначность (`ambiguity.py`)    | AMB001, AMB002, POL001–POL005 | альтернативы (`alt`/`general`/`extends`), способные совпасть на одном месте без правила выбора; отключённая фильтрация накладок; отрицательные веса вместо `forbid`; циклы `prefer`                                                                   |
+| Лексика (`celltypes.py`)            | LEX001–LEX005                 | регулярки `cell_types` порождают строки-примеры; общая строка у двух типов = `LEX001`; недостижимый паттерн типа = `LEX003`; пример, не узнаваемый своим типом = `LEX005`. Вместо ручных lookahead — `priority`/`evicted_by` (алиас `except`) у типа                       |
+| Неоднозначность (`ambiguity.py`)    | AMB001, AMB002, POL001–POL005 | альтернативы (`alt`/`general`/`extends`), способные совпасть на одном месте без правила выбора; отключённая фильтрация накладок; отрицательные веса вместо `forbid`; циклы `prefer_over`                                                                   |
 
 Анализ геометрии — это **корректная релаксация** (если STN противоречива, паттерн действительно не может совпасть; обратное неверно: для `bbox`/`min`/`max` ограничения не моделируются точно). 
 
@@ -57,7 +57,7 @@ roots = Engine(result.ir).run(grid).roots           # grid — ExcelGrid / TxtGr
 
 * Планировщик (`planner.py`): из замыкания STN для каждого ребра ещё не найденного компонента выводится **окно** допустимых значений при уже найденных соседях; порядок join выбирается жадно (самый редкий компонент первым), кандидаты берутся из индекса по рёбрам (`bisect`), а не перебором. Вместо ручных «опорных линий» грамматики, порядок проверок определяется геометрией.
 * Нет жадного отсечения: сначала собираются *все* допустимые разборы (до `max_parses_per_box` на рамку),
-  политика (`priority`, `prefer`, `overlap`, `confidence`) применяется отдельным слоем — `selection.py`.
+  политика (`priority`, `prefer_over`, `overlap`, `confidence`) применяется отдельным слоем — `selection.py`.
 * На корпусе `tests/test_data/` корни совпадают со старым матчером (`diff`); время работы на `ФЭВТ 3 курс 2026 mini.xlsx` — 11 с у старого матчера и 0.5 с у нового.
 
 ### Осознанные отличия от старого матчера (`diff` их показывает)
@@ -85,7 +85,7 @@ roots = Engine(result.ir).run(grid).roots           # grid — ExcelGrid / TxtGr
 | **count** — квантор у компонента                              | `remark: {pattern: note, count: 0..2}` → компоненты `remark`, `remark_2` (оба необязательные), порядок сохраняется          |
 | **align** в массивах                                          | `align: both \| start \| end \| none` (в v1 неявно `both`)                                                                  |
 | **templates** — шаблоны/параметры                             | `templates: {field: {name: 'field_${kind}', params: {kind: [text, number]}, body: {...}}}`; в `${}` — безопасная арифметика |
-| **policies** — политика отдельно от структуры                 | `policies: {'field_number': {confidence: 0.95, priority: 1, prefer: [...]}}`                                                |
+| **policies** — политика отдельно от структуры                 | `policies: {'field_number': {confidence: 0.95, priority: 1, prefer_over: [...]}}`                                                |
 | **import**                                                    | `import: [common_cell_types.yml]` (вместе с `include_grammars` из v1; повторный импорт — `G018`)                            |
 | `size` у компонента — это размер самого компонента            | в v1 он (по историческим причинам) ограничивал размер родителя — компилятор переносит его с предупреждением `G020`          |
 | Необязательные внутренние компоненты расширяют рамку родителя | в v1 — нет (совместимость)                                                                                                  |

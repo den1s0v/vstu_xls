@@ -2,7 +2,7 @@
 
 Матчер строит *все согласованные* совпадения (структура). Здесь, отдельно, применяются:
 
-* `priority` / `prefer` — между кандидатами **разных** паттернов одной точки выбора, если они перекрываются;
+* `priority` / `prefer_over` (алиас `prefer`) — между кандидатами **разных** паттернов одной точки выбора, если они перекрываются;
 * `overlap` — между кандидатами (режимы `full` — вложение с общим началом, `partial` — любое перекрытие),
   критерии `area|width|height|precision` + `max|min`, по порядку;
 * `exclusive_candidates` — может ли совпадение паттерна перекрываться с другими в одном разборе
@@ -80,7 +80,7 @@ def resolve_overlaps(matches: list, mode: str, criteria: list[tuple[str, str]]) 
 
 
 def apply_priorities(ir: GrammarIR, matches: list) -> list:
-    """Вытеснение между разными паттернами: выше `priority` или `prefer`, если боксы перекрываются."""
+    """Вытеснение между разными паттернами: выше `priority` или `prefer_over`, если боксы перекрываются."""
     if len(matches) < 2:
         return list(matches)
     pols = {}
