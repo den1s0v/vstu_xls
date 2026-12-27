@@ -15,7 +15,6 @@ cell_types:
 
   - teacher:
       description: преподаватель
-      evicted_by: [room, lesson_kind, week_day, month_name, discipline_without_teacher]  # Не пытаться трактовать как преподавателя, если в ячейке совпали эти паттерны.
 
       # TODO:
       # `Коробейникова      В-602`
@@ -34,7 +33,7 @@ cell_types:
           pattern_syntax: re-spaces+letters
 
         - confidence: 0.93
-          pattern: '(?:науч[ные.й]* )?рук[-оводители.ь]*|'
+          pattern: '(?:науч[ные.й]* )?рук[оводители.ь]*|'
           pattern_syntax: re-spaces
           anchors: both
           pattern_flags: I
@@ -83,7 +82,6 @@ cell_types:
 
   - room:
       description: аудитория
-      evicted_by: [hour_range, explicit_hours]
       patterns:
             # аудитория может иметь префикс корпуса, либо быть тренажёрным залом, либо быть названием фирмы в кавычках
         - confidence: 1.00
@@ -171,7 +169,6 @@ cell_types:
 
   - discipline:  # Название предмета
       description: дисциплина
-      evicted_by: [week_day]
       update_content: replace_with_preprocessed
       patterns:
         - confidence: 0.98
@@ -260,7 +257,7 @@ cell_types:
             # `ИНФОРМАЦИОННАЯ КУЛЬТУРА СТУДЕНТОВ`
             # `ИНФ.   КУЛЬТУРА`
             # `ОСНОВЫ   ВОЕННОЙ`
-          pattern: 'ИНФ[\w. ]+  КУЛЬТУРА|ОСНОВЫ  ВОЕННОЙ'
+          pattern: 'ИНФ.+  КУЛЬТУРА|ОСНОВЫ  ВОЕННОЙ'
           pattern_syntax: re-spaces
           anchors: none
           preprocess: fix_sparse_words
@@ -277,7 +274,6 @@ cell_types:
 
   - group:
       description: учебная группа
-      evicted_by: [room, lesson_kind_2h, discipline_without_teacher]
       patterns:
         - confidence: 1.00
             # Группы: буквы + дефис/пробел + цифры (обязательно!)
@@ -382,7 +378,7 @@ cell_types:
 
         - confidence: 0.97
             # сокращённые названия
-          pattern: '(?:Пон[едельник]*|втор[ник]*|сред[а]*|четв[ерг]*|пятн[ица]*|суб[бота]*)\.?'
+          pattern: '(?:Пон[едельник]*|втор[ник]*|сре[да]*|четв[ерг]*|пятн[ица]*|суб[бота]*)\.?'
           pattern_syntax: re
           anchors: both
           pattern_flags: I
@@ -449,7 +445,7 @@ cell_types:
           # `лаб. 4 час.`
           # `пр.` , `лаб.`
           # `лаб.`
-          pattern: '(?:лек[ция]*|пр|прак[тика]*|лаб[ораторная. работа]*)\.? (?:\d час[.а]?)?'
+          pattern: '(?:лек[ция]*|пр[актика]*|лаб[ораторная. работа]*)\.? (?:\d час[.а]?)?'
           pattern_syntax: re-spaces
           anchors: both
           pattern_flags: I
