@@ -3,7 +3,7 @@ grammar: 2
 
 # v2: типы ячеек общие с соседней фикстурой v1; пересечения регулярок (LEX001)
 #   закрываются `priority` / `except` у типа, а не lookahead в регулярке.
-cell_types_filepath: '../cnf/cell_types.yml'
+cell_types_filepath: 'cell_types.yml'
 
 include_grammars:
   # Файлы c дополнительными паттернами
