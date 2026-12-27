@@ -18,8 +18,9 @@ DEFAULT_XLSX_NAME = 'ФЭВТ 3 курс 2026.xlsx'
 
 def parse_args() -> argparse.Namespace:
     root_dir = Path(__file__).parent.parent
-    default_grammar = Path(str(root_dir / "cnf" / "grammar_root.yml"))
-    default_input = root_dir / "tests" / "test_data" / DEFAULT_XLSX_NAME
+    data_dir = root_dir / 'tests' / 'test_data'
+    default_grammar = Path(str(data_dir / "cnf" / "grammar_root.yml"))
+    default_input = data_dir / DEFAULT_XLSX_NAME
     default_output = root_dir / "data" / "debug_waves"
 
     parser = argparse.ArgumentParser(

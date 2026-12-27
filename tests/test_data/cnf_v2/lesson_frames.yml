@@ -26,7 +26,7 @@ patterns:
     kind: area
     extends: lesson_frame
     # v1 size компонента discipline перенесён на паттерн (в v2 size компонента — размер самого компонента)
-#    size: '4 x 3'
+    size: '4 x 3'
     static_data:
       subgroup: null  # больше не применимо, сбрасываем
     policy:
