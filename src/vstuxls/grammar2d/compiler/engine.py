@@ -23,6 +23,7 @@ from vstuxls.grammar2d.compiler import selection as sel
 from vstuxls.grammar2d.compiler.diagnostics import DiagnosticReport
 from vstuxls.grammar2d.compiler.geometry import GeometryAnalyzer
 from vstuxls.grammar2d.compiler.ir import ComponentIR, GrammarIR, PatternIR, PKind
+from vstuxls.grammar2d.compiler.celltypes import _used_thresholds
 from vstuxls.grammar2d.compiler.lint import reachable_patterns
 from vstuxls.grammar2d.compiler.planner import (
     EDGES, INF, AreaPlan, CandidateIndex, LinearIndex, build_area_plan, order_components, window_for,
@@ -72,6 +73,8 @@ class EngineResult:
     cells: list[tuple[RectT, str]]
     warnings: list[str] = field(default_factory=list)
     plans: dict[str, AreaPlan] = field(default_factory=dict)
+    # После лексической политики: рамка ячейки -> [(имя типа, confidence), ...] по убыванию confidence.
+    cell_lex: dict[RectT, list[tuple[str, float]]] = field(default_factory=dict)
 
 
 class Engine:
@@ -124,7 +127,7 @@ class Engine:
             stop = ir.root.count_in_document.stop
             if stop is not None and len(roots) > stop:
                 roots = roots[:stop]  # глобальный выбор: остаются лучшие разборы
-        return EngineResult(roots, self.matches, self.cells, self.warnings, self.plans)
+        return EngineResult(roots, self.matches, self.cells, self.warnings, self.plans, self.cell_lex)
 
     # ------------------------------------------------------------------ ячейки
     def _classify(self, grid) -> None:
@@ -135,7 +138,9 @@ class Engine:
                  for n, ct in ir.cell_types.items()]
         ccl = CellClassifier(types)
         self.cells: list[tuple[RectT, str]] = []
+        self.cell_lex: dict[RectT, list[tuple[str, float]]] = {}
         self.type_cells: dict[str, list[tuple[RectT, object]]] = defaultdict(list)
+        self._lex_thresholds = _used_thresholds(ir)
         view = grid.get_view()
         self.grid_box: RectT = (view.left, view.top, view.right, view.bottom)
         has_prio = any(ct.priority or ct.except_types for ct in ir.cell_types.values())
@@ -143,16 +148,32 @@ class Engine:
             box = (cw.left, cw.top, cw.right, cw.bottom)
             text = cw.cell.content
             self.cells.append((box, text))
-            found = {m.pattern.content_class.name: m for m in ccl.match(text, 5)}
+            found = {m.pattern.content_class.name: m for m in ccl.match(text, None)}
             if has_prio and found:
                 found = self._apply_lex_policy(found)
+            self.cell_lex[box] = [
+                (n, float(m.confidence))
+                for n, m in sorted(found.items(), key=lambda kv: -kv[1].confidence)
+            ]
             for name, m in found.items():
                 self.type_cells[name].append((box, m))
+
+    def _lex_confident(self, type_name: str, found: dict) -> bool:
+        m = found.get(type_name)
+        if m is None:
+            return False
+        thr = self._lex_thresholds.get(type_name, 0.3)
+        return float(m.confidence) >= thr
 
     def _apply_lex_policy(self, found: dict) -> dict:
         ir = self.ir
         names = set(found)
-        drop = {t for t in names if any(u in names for u in ir.cell_types[t].except_types)}
+        drop: set[str] = set()
+        for t in names:
+            for u in ir.cell_types[t].except_types:
+                if u in names and self._lex_confident(u, found):
+                    drop.add(t)
+                    break
         rest = names - drop
         if rest:
             top = max(ir.cell_types[t].priority for t in rest)

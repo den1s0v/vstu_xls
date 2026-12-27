@@ -13,7 +13,9 @@ from pathlib import Path
 from vstuxls.converters.text import TxtGrid
 from vstuxls.geom2d import open_range
 from vstuxls.grammar2d.compiler import compile_grammar
+from vstuxls.grammar2d.compiler.celltypes import _used_thresholds
 from vstuxls.grammar2d.compiler.engine import Engine, NMatch
+from vstuxls.string_matching import CellClassifier, CellType
 from vstuxls.grammar2d.compiler.selection import apply_priorities
 from vstuxls.grammar2d.compiler.stn import STN
 
@@ -346,6 +348,83 @@ class FrontendV2TestCase(unittest.TestCase):
         r = compile_grammar(text=TYPES + text)  # без `grammar: 2` — диалект v1
         self.assertIn('G020', codes(r))
         self.assertIsNotNone(r.ir['root'].size)
+
+
+class LexPolicyRuntimeTestCase(unittest.TestCase):
+    def test_group_not_evicted_by_catchall_room_on_schedule(self):
+        from vstuxls.converters.xlsx import ExcelGrid
+
+        mini = DATA / 'ФЭВТ 3 курс 2026 mini.xlsx'
+        ir = compile_grammar(
+            DATA / 'cnf_v2' / 'grammar_root.yml',
+            lexical=False,
+            ambiguity=False,
+            geometry=False,
+        ).ir
+        result = Engine(ir).run(ExcelGrid.read_xlsx(mini))
+        texts = {box: (text or '').strip() for box, text in result.cells}
+        group_header_cells = [
+            box for box, lex in result.cell_lex.items()
+            if any(t == 'group' for t, _ in lex) and 'ИВТ-360' in texts.get(box, '')
+        ]
+        self.assertTrue(group_header_cells, 'ожидался тип group у ячейки «ИВТ-360»')
+
+    def test_evicted_by_ignores_weak_evictor(self):
+        r = compile_text("""
+            cell_types:
+              - primary:
+                  evicted_by: [secondary]
+                  patterns: [{confidence: 1.0, pattern: 'X', pattern_syntax: plain, anchors: both}]
+              - secondary:
+                  patterns:
+                    - {confidence: 1.0, pattern: 'Y', pattern_syntax: plain, anchors: both}
+                    - {confidence: 0.10, pattern: '.+', pattern_syntax: re}
+            patterns:
+              p_primary: {kind: cell, content_type: primary}
+              p_secondary: {kind: cell, content_type: secondary}
+            """, types=False)
+        eng = Engine(r.ir)
+        eng._lex_thresholds = _used_thresholds(r.ir)
+        types = [
+            CellType(
+                name=n,
+                description=ct.description,
+                patterns=[dict(sp.data) for sp in ct.patterns],
+                update_content=ct.update_content,
+            )
+            for n, ct in r.ir.cell_types.items()
+        ]
+        found = {m.pattern.content_class.name: m for m in CellClassifier(types).match('X', None)}
+        out = eng._apply_lex_policy(found)
+        self.assertIn('primary', out)
+
+    def test_evicted_by_drops_loser_when_evictor_confident(self):
+        r = compile_text("""
+            cell_types:
+              - loser:
+                  evicted_by: [winner]
+                  patterns: [{confidence: 0.9, pattern: 'same', pattern_syntax: plain, anchors: both}]
+              - winner:
+                  patterns: [{confidence: 0.9, pattern: 'same', pattern_syntax: plain, anchors: both}]
+            patterns:
+              a: {kind: cell, content_type: loser}
+              b: {kind: cell, content_type: winner}
+            """, types=False)
+        eng = Engine(r.ir)
+        eng._lex_thresholds = _used_thresholds(r.ir)
+        types = [
+            CellType(
+                name=n,
+                description=ct.description,
+                patterns=[dict(sp.data) for sp in ct.patterns],
+                update_content=ct.update_content,
+            )
+            for n, ct in r.ir.cell_types.items()
+        ]
+        found = {m.pattern.content_class.name: m for m in CellClassifier(types).match('same', None)}
+        out = eng._apply_lex_policy(found)
+        self.assertNotIn('loser', out)
+        self.assertIn('winner', out)
 
 
 class AliasKeysTestCase(unittest.TestCase):
