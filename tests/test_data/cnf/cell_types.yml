@@ -15,6 +15,7 @@ cell_types:
 
   - teacher:
       description: преподаватель
+      evicted_by: [room, lesson_kind, week_day, month_name, discipline_without_teacher]  # Не пытаться трактовать как преподавателя, если в ячейке совпали эти паттерны.
 
       # TODO:
       # `Коробейникова      В-602`
@@ -82,7 +83,7 @@ cell_types:
 
   - room:
       description: аудитория
-      except: [teacher, group]  # ?? вытеснять group?
+      evicted_by: [hour_range, explicit_hours]
       patterns:
             # аудитория может иметь префикс корпуса, либо быть тренажёрным залом, либо быть названием фирмы в кавычках
         - confidence: 1.00
@@ -170,6 +171,7 @@ cell_types:
 
   - discipline:  # Название предмета
       description: дисциплина
+      evicted_by: [week_day]
       update_content: replace_with_preprocessed
       patterns:
         - confidence: 0.98
@@ -252,7 +254,6 @@ cell_types:
 
   - discipline_without_teacher:  # Название предмета
       description: спец. дисциплина без учителя
-      except: [teacher, group]
       update_content: replace_with_preprocessed
       patterns:
         - confidence: 1.00
@@ -276,6 +277,7 @@ cell_types:
 
   - group:
       description: учебная группа
+      evicted_by: [room, lesson_kind_2h, discipline_without_teacher]
       patterns:
         - confidence: 1.00
             # Группы: буквы + дефис/пробел + цифры (обязательно!)
@@ -364,7 +366,6 @@ cell_types:
 
   - week_day:  # имя одного из 6 дней недели ПН, ВТ, ..., СБ (ВС не ожидаем)
       description: день недели
-      except: [teacher, discipline]
       patterns:
         - confidence: 1.00
           # полные названия
@@ -388,7 +389,6 @@ cell_types:
 
   - month_name:  # имя одного из 10 месяцев года (июль, август не ожидаем)
       description: название месяца
-      except: [teacher]
       patterns:
         - confidence: 1.00
           # полные названия
@@ -406,7 +406,6 @@ cell_types:
 
   - hour_range:
       description: академ.часы
-      except: [room]
       patterns:
         - confidence: 1.00
           # `1- 2`, '1-2', '15-16'
@@ -432,7 +431,6 @@ cell_types:
 
   - explicit_hours:
       description: переопределённые часы
-      except: [room]
       patterns:
         - confidence: 1.00
           # `5-6 часы`
@@ -443,7 +441,6 @@ cell_types:
 
   - lesson_kind:
       description: форма занятия
-      except: [teacher]  # этот паттерн вытесняет/заглушает teacher в той же ячейке
       patterns:
         - confidence: 1.00
           # `практ. 4 час.`
@@ -510,7 +507,6 @@ cell_types:
 
   - lesson_kind_2h:
       description: 'форма занятия: ровно 2 часа'
-      except: [group]
       patterns:
         - confidence: 1.00
           # `лаб. 2 час.`
