@@ -296,6 +296,8 @@ patterns:
     content_type: teacher
     extends:
       - teacher_general
+    policy:
+      priority: 1  # default is 0
 
   room:
     description: аудитория
@@ -393,9 +395,10 @@ patterns:
   discipline_with_single_group:
     description: дисциплина, сопоставленная с 1 группой
     kind: area
-    # v2: policies.discipline_with_single_group.exclusive: false
-    exclusive: false   # отключаем пост-фильтрацию найденного (она съедает часть совпадений!!? - TODO проверить)
     extends: discipline_with_groups
+    policy:
+      # v2: policies.discipline_with_single_group.exclusive: false
+      exclusive: false   # отключаем пост-фильтрацию найденного (она съедает часть совпадений!!? - TODO проверить)
 
     inner:  # содержимое
       'discipline':
@@ -456,11 +459,12 @@ patterns:
   discipline_with_groups_horizontal_layout:
     description: '"ИН." "ЯЗ." по левой стороне, с пропуском в середине'
     kind: area
-    # v2: policies.discipline_with_groups_horizontal_layout.exclusive: false
-    exclusive: false
     extends: discipline_with_groups_lab_left
     # static_data:
     #   subgroup: left
+    policy:
+      # v2: policies.discipline_with_groups_horizontal_layout.exclusive: false
+      exclusive: false
 
     inner:  # содержимое
       'discipline':

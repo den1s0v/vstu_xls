@@ -84,7 +84,7 @@ patterns:
           - top  # упаковано: влево + верх и низ
           - left   ###: 0..2
           - right   ###: 0..2
-          - bottom: 1..3
+          - bottom: 1..2
 
       '_explicit_lesson_kind':
         pattern: lesson_kind_2h
@@ -125,7 +125,7 @@ patterns:
           - top  # упаковано: влево + верх и низ
           - left
           - right
-          - bottom: 1..6
+          - bottom: 1..5
 
       '_explicit_lesson_kind':
         pattern: lesson_kind_4h
@@ -173,7 +173,7 @@ patterns:
           - top  # упаковано: влево + верх и низ
           - left
           - right
-          - bottom: 1..9
+          - bottom: 1..8
 
       '_explicit_lesson_kind':
         pattern: lesson_kind_6h
@@ -229,7 +229,7 @@ patterns:
           - top  # упаковано: влево + верх и низ
           - left   ###: 0..2
           - right   ###: 0..2
-          - bottom: 1..3
+          - bottom: 1..2
 
       # _explicit_lesson_kind: pattern: lesson_kind_2h
 
@@ -276,7 +276,7 @@ patterns:
           - top  # упаковано: влево + верх и низ
           - left
           - right
-          - bottom: 1..6
+          - bottom: 1..5
 
       # _explicit_lesson_kind: pattern: lesson_kind_4h
 
