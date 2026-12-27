@@ -419,7 +419,7 @@ patterns:
         location:
           left: 0+  # академ. часы указаны слева
           padding-top: 0
-          padding-bottom: 1-  # возможнен выступ области дисциплины максимум на 1 ниже первого часа
+          padding-bottom: 1-  # возможен выступ области дисциплины максимум на 1 ниже первого часа
 
 
   discipline_with_groups_lab_left:
@@ -472,21 +472,7 @@ patterns:
           direction: column
           item_count: 2
           confidence: +1.40
-          # kind: area
-          # size: '1 x 3'
-          # inner:
-          #   m3:
-          #     pattern: discipline_below_group
-          #     precision_threshold: 0.5
-          #     location: {
-          #       top: 2, bottom: 0,
-          #       left: 0, right: 0 }
-          #   m1:
-          #     pattern: discipline_below_group
-          #     precision_threshold: 0.5
-          #     location: {
-          #       top: 0, bottom: 2,
-          #       left: 0, right: 0 }
+
 
         precision_threshold: 0.9
         location:
@@ -542,58 +528,6 @@ patterns:
 
 
 
-  # lesson_lab:
-  #   description: занятие-лабораторная (4ч)
-  #   kind: area
-  #   extends: lesson
-  #   size: '2+ x 3..9'
-
-  #   inner:  # содержимое
-  #     discipline:
-  #       pattern: discipline_with_groups
-  #       location:
-  #         - top  # упаковано сверху и по бокам
-  #         - left
-  #         - right
-
-  #     teacher:
-  #       pattern: teacher_general
-  #       location:
-  #         top: 1+
-  #         left: 0..7
-  #         right: 0+
-  #         bottom: 0..1
-
-  #     room:
-  #       pattern: room_general
-  #       location:
-  #         top: 1+
-  #         right: 0..8
-  #         left: 0+
-  #         bottom: 0..3
-
-  #   outer:
-  #     week_day:
-  #       pattern: week_day
-  #       location: { left: '0+' }  # день недели указан слева
-  #     week:
-  #       pattern: week_datetime
-  #       location: { left: '0+' }  # неделя указана слева
-
-  #     hour_begin:
-  #       pattern: hour_range
-  #       location:
-  #         left: 0+  # академ. часы указаны слева
-  #         padding-top: 0
-  #         padding-bottom: 1+
-  #     hour_end:
-  #       pattern: hour_range
-  #       location:
-  #         left: 0+  # академ. часы указаны слева
-  #         padding-top: 1+
-  #         padding-bottom: 0
-
-
 
   # занятие во всём его многообразии
   # v2: kind: alt + one_of [frame_based_lesson, frame_based_lesson_without_teacher];
@@ -605,60 +539,3 @@ patterns:
       mode: partial
       resolution: ['height-min', 'width-max', 'precision-max']
 
-  # # обычная пара-лекция на 1 группу
-  # lesson:
-  #   description: занятие
-  #   kind: area
-  #   size: '2+ x 2..4'  # обычно высота = 3
-
-  #   inner:  # содержимое
-  #     discipline:
-  #       pattern: discipline_with_groups
-  #       location:
-  #         - top  # упаковано сверху и по бокам
-  #         - left
-  #         - right
-
-  #     teacher:
-  #       pattern: teacher_general
-  #       location:
-  #         top: 1+
-  #         left: 0..6
-  #         right: 0+
-  #         bottom: 0..1
-
-  #     room:
-  #       pattern: room_general
-  #       location:
-  #         top: 1+
-  #         right: 0..7
-  #         left: 0+
-  #         bottom: 0..2
-
-  #   outer:
-  #     week_day:
-  #       pattern: week_day
-  #       location: { left: '0+' }  # день недели указан слева
-  #     week:
-  #       pattern: week_datetime
-  #       location: { left: '0+' }  # неделя указана слева
-
-  #     hour_1:  # для занятий длиной в 1 пару
-  #       pattern: hour_range
-  #       location:
-  #         margin-left: 0+  # академ. часы указаны слева
-  #         padding-top: 0
-  #         padding-bottom: 0
-
-  #     # hour_begin:
-  #     #   pattern: hour_range
-  #     #   location:
-  #     #     left: 0+  # академ. часы указаны слева
-  #     #     top: 0
-  #     #     bottom: 0-
-  #     # hour_end:
-  #     #   pattern: hour_range
-  #     #   location:
-  #     #     left: 0+  # академ. часы указаны слева
-  #     #     top: 0-
-  #     #     bottom: 0
