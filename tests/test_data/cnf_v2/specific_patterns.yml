@@ -173,7 +173,7 @@ patterns:
     size: 1+ x 1+
     extends: ['teacher', 'room']
     policy:
-      prefer: ['teacher', 'room']  # prefer over
+      prefer_over: ['teacher', 'room']
 
   discipline_without_teacher:
     kind: cell
