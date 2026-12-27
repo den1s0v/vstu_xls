@@ -13,7 +13,7 @@ class Match2d:
     """
     Match of a `pattern` on a specific location expressed by `box`.
     """
-    pattern: 'pt.Pattern2d'
+    pattern: 'pt.Pattern2d | None'
     box: Box = None
     precision: float = None  # must be in range [0..1]
     component2match: dict['str|int', Self] = None
