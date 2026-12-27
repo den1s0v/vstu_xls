@@ -33,7 +33,7 @@ cell_types:
           pattern_syntax: re-spaces+letters
 
         - confidence: 0.93
-          pattern: '(?:науч[ные.й]* )?рук[оводители.ь]*|'
+          pattern: '(?:науч[ные.й]* )?рук[-оводители.ь]*|'
           pattern_syntax: re-spaces
           anchors: both
           pattern_flags: I
@@ -82,6 +82,7 @@ cell_types:
 
   - room:
       description: аудитория
+      except: [teacher, group]  # ?? вытеснять group?
       patterns:
             # аудитория может иметь префикс корпуса, либо быть тренажёрным залом, либо быть названием фирмы в кавычках
         - confidence: 1.00
@@ -251,13 +252,14 @@ cell_types:
 
   - discipline_without_teacher:  # Название предмета
       description: спец. дисциплина без учителя
+      except: [teacher, group]
       update_content: replace_with_preprocessed
       patterns:
         - confidence: 1.00
             # `ИНФОРМАЦИОННАЯ КУЛЬТУРА СТУДЕНТОВ`
             # `ИНФ.   КУЛЬТУРА`
             # `ОСНОВЫ   ВОЕННОЙ`
-          pattern: 'ИНФ.+  КУЛЬТУРА|ОСНОВЫ  ВОЕННОЙ'
+          pattern: 'ИНФ[\w. ]+  КУЛЬТУРА|ОСНОВЫ  ВОЕННОЙ'
           pattern_syntax: re-spaces
           anchors: none
           preprocess: fix_sparse_words
@@ -362,6 +364,7 @@ cell_types:
 
   - week_day:  # имя одного из 6 дней недели ПН, ВТ, ..., СБ (ВС не ожидаем)
       description: день недели
+      except: [teacher, discipline]
       patterns:
         - confidence: 1.00
           # полные названия
@@ -378,13 +381,14 @@ cell_types:
 
         - confidence: 0.97
             # сокращённые названия
-          pattern: '(?:Пон[едельник]*|втор[ник]*|сре[да]*|четв[ерг]*|пятн[ица]*|суб[бота]*)\.?'
+          pattern: '(?:Пон[едельник]*|втор[ник]*|сред[а]*|четв[ерг]*|пятн[ица]*|суб[бота]*)\.?'
           pattern_syntax: re
           anchors: both
           pattern_flags: I
 
   - month_name:  # имя одного из 10 месяцев года (июль, август не ожидаем)
       description: название месяца
+      except: [teacher]
       patterns:
         - confidence: 1.00
           # полные названия
@@ -402,6 +406,7 @@ cell_types:
 
   - hour_range:
       description: академ.часы
+      except: [room]
       patterns:
         - confidence: 1.00
           # `1- 2`, '1-2', '15-16'
@@ -427,6 +432,7 @@ cell_types:
 
   - explicit_hours:
       description: переопределённые часы
+      except: [room]
       patterns:
         - confidence: 1.00
           # `5-6 часы`
@@ -437,6 +443,7 @@ cell_types:
 
   - lesson_kind:
       description: форма занятия
+      except: [teacher]  # этот паттерн вытесняет/заглушает teacher в той же ячейке
       patterns:
         - confidence: 1.00
           # `практ. 4 час.`
@@ -445,7 +452,7 @@ cell_types:
           # `лаб. 4 час.`
           # `пр.` , `лаб.`
           # `лаб.`
-          pattern: '(?:лек[ция]*|пр[актика]*|лаб[ораторная. работа]*)\.? (?:\d час[.а]?)?'
+          pattern: '(?:лек[ция]*|пр|прак[тика]*|лаб[ораторная. работа]*)\.? (?:\d час[.а]?)?'
           pattern_syntax: re-spaces
           anchors: both
           pattern_flags: I
@@ -503,6 +510,7 @@ cell_types:
 
   - lesson_kind_2h:
       description: 'форма занятия: ровно 2 часа'
+      except: [group]
       patterns:
         - confidence: 1.00
           # `лаб. 2 час.`
