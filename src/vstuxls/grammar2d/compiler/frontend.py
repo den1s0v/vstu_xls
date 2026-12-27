@@ -212,7 +212,7 @@ class _Frontend:
         loc,
         pattern: str | None = None,
     ) -> Any:
-        """Значение канонического ключа или алиаса; G017, если заданы оба. None — ключей нет."""
+        """Значение канонического ключа или синонима; G017, если заданы оба. None — ключей нет."""
         has_c = canonical in src
         has_a = alias in src
         if has_c and has_a:

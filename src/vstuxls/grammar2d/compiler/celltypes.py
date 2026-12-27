@@ -274,7 +274,7 @@ def analyze_cell_types(ir: GrammarIR, report: DiagnosticReport, *, samples: int 
             witness=f'{s!r} -> {owner}: {ca:.2f}, {other}: {cb:.2f}',
             related=[f'`{o}`: {s2!r} ({owner}: {a_:.2f}, {o}: {b_:.2f})' for o, s2, a_, b_ in items[1:6]],
             hint='если различать типы нужно уже на уровне ячейки, задайте `priority` (больше — вытесняет) '
-                 'или `evicted_by: [тип]` (алиас `except`) вместо ручного lookahead в регулярном выражении; '
+                 'или `evicted_by: [тип]` (синоним `except`) вместо ручного lookahead в регулярном выражении; '
                  'если конфликт снимает структура грамматики, оставьте как есть',
         )
 

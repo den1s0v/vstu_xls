@@ -175,7 +175,7 @@ def _check_cell_types(ir: GrammarIR, report: DiagnosticReport) -> None:
                            hint=_did_you_mean_ct(p.content_type, ir))
             else:
                 used.add(p.content_type)
-    # Тип, на который ссылается `evicted_by` (алиас `except`) другого типа, тоже считается используемым.
+    # Тип, на который ссылается `evicted_by` (синоним `except`) другого типа, тоже считается используемым.
     for ct in ir.cell_types.values():
         used.update(t for t in ct.except_types if t in ir.cell_types)
     for name, ct in ir.cell_types.items():

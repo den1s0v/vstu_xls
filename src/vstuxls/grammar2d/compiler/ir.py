@@ -139,7 +139,7 @@ class PolicyIR:
     # не отфильтровывать пересекающиеся совпадения самого паттерна.
     exclusive_candidates: bool = True
     priority: int = 0
-    prefer: list[str] = field(default_factory=list)  # YAML `prefer_over` / алиас `prefer`: кого этот паттерн вытесняет
+    prefer: list[str] = field(default_factory=list)  # YAML `prefer_over` / синоним `prefer`: кого этот паттерн вытесняет
     cost: float | None = None  # явная «стоимость» разбора (для глобального выбора)
     loc: SourceLoc = field(default_factory=SourceLoc)
 
@@ -277,7 +277,7 @@ class CellTypeIR:
     loc: SourceLoc = field(default_factory=SourceLoc)
     # Приоритет типа при конфликте (lex-стиль): больше — вытесняет; v2.
     priority: int = 0
-    # Типы, которые вытесняют этот тип при совпадении строки (YAML `evicted_by` / алиас `except`).
+    # Типы, которые вытесняют этот тип при совпадении строки (YAML `evicted_by` / синоним `except`).
     except_types: list[str] = field(default_factory=list)
     # Примеры строк для генератора и самопроверки.
     examples: list[str] = field(default_factory=list)
