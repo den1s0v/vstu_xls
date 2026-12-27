@@ -19,7 +19,6 @@
 - **[Embley2006]** Embley D.W., Hurst M., Lopresti D., Nagy G. Table-Processing Paradigms: A Research Survey. Int. J. Document Analysis and Recognition, 8(2–3), pp. 66–86, 2006. _(сверить)_
 - **[Floyd1962]** Floyd R.W. Algorithm 97: Shortest Path. Communications of the ACM, 5(6), pp. 345, 1962. _(сверить)_
 - **[Ford2004]** Ford B. Parsing Expression Grammars: A Recognition-Based Syntactic Foundation. Proc. 31st ACM SIGPLAN-SIGACT Symp. on Principles of Programming Languages (POPL), pp. 111–122, 2004. _(сверить)_
-- **[Giammarresi1992]** Giammarresi D., Restivo A. Recognizable Picture Languages. Int. J. Pattern Recognition and Artificial Intelligence, 6(2–3), pp. 241–256, 1992. _(сверить)_
 - **[Giammarresi1997]** Giammarresi D., Restivo A. Two-dimensional Languages. Handbook of Formal Languages, Vol. 3, pp. 215–267, 1997. _(сверить)_
 - **[Godefroid2008]** Godefroid P., Kiezun A., Levin M.Y. Grammar-Based Whitebox Fuzzing. Proc. ACM SIGPLAN Conf. on Programming Language Design and Implementation (PLDI), pp. 206–215, 2008. _(сверить)_
 - **[Hermans2015]** Hermans F., Murphy-Hill E. Enron's Spreadsheets and Related Emails: A Dataset and Analysis. Proc. 37th Int. Conf. on Software Engineering, SEIP track (ICSE), pp. 7–16, 2015. _(сверить)_
@@ -35,22 +34,21 @@
 - **[LeGulwani2014]** Le V., Gulwani S. FlashExtract: A Framework for Data Extraction by Examples. Proc. 35th ACM SIGPLAN Conf. on Programming Language Design and Implementation (PLDI), pp. 542–553, 2014. _(сверить)_
 - **[Lesk1975]** Lesk M.E., Schmidt E. Lex –- A Lexical Analyzer Generator. Bell Laboratories, (Computing Science Technical Report 39), 1975. _(сверить)_
 - **[Marriott1994]** Marriott K. Constraint Multiset Grammars. Proc. IEEE Symp. on Visual Languages, pp. 118–125, 1994. _(сверить)_
-- **[Marriott1998]** Marriott K., Meyer B. Visual Language Theory. Springer, 1998. _(сверить)_
 - **[Maurer1990]** Maurer P.M. Generating Test Data with Enhanced Context-Free Grammars. IEEE Software, 7(4), pp. 50–56, 1990. _(сверить)_
 - **[Pivk2007]** Pivk A., Cimiano P., Sure Y., Gams M., Rajkovič V., Studer R. Transforming Arbitrary Tables into Logical Form with TARTAR. Data & Knowledge Engineering, 60(3), pp. 567–595, 2007. _(сверить)_
 - **[Pradella2011]** Pradella M., Cherubini A., Crespi Reghizzi S. A Unifying Approach to Picture Grammars. Information and Computation, 2011. [DOI](https://doi.org/10.1016/j.ic.2011.07.001) _(сверено)_
 - **[Prusa2023]** Průša D. Two-Dimensional Rank-Reducing Grammars and Their Complexity. Journal of Automata, Languages and Combinatorics, 28(1–3), pp. 143–166, 2023. [DOI](https://doi.org/10.25596/jalc-2023-143) _(сверено)_
 - **[Purdom1972]** Purdom P. A Sentence Generator for Testing Parsers. BIT Numerical Mathematics, 12(3), pp. 366–375, 1972. _(сверить)_
-- **[Redziejowski2007]** Redziejowski R.R. Parsing Expression Grammar as a Primitive Recursive-Descent Parser with Backtracking. Fundamenta Informaticae, 79(3–4), pp. 513–524, 2007. _(сверить)_
 - **[Redziejowski2009]** Redziejowski R.R. Applying Classical Concepts to Parsing Expression Grammar. Fundamenta Informaticae, 93(1–3), pp. 325–336, 2009. [DOI](https://doi.org/10.3233/fi-2009-0105) _(сверено)_
 - **[Rosenfeld1979]** Rosenfeld A. Picture Languages: Formal Models for Picture Recognition. Academic Press, 1979. _(сверить)_
 - **[Selinger1979]** Selinger P.G., Astrahan M.M., Chamberlin D.D., Lorie R.A., Price T.G. Access Path Selection in a Relational Database Management System. Proc. ACM SIGMOD Int. Conf. on Management of Data, pp. 23–34, 1979. _(сверить)_
 - **[Shaw1969]** Shaw A.C. A Formal Picture Description Scheme as a Basis for Picture Processing Systems. Information and Control, 14(1), pp. 9–52, 1969. _(сверить)_
-- **[Shigarov2017]** Shigarov A.O., Mikhailov A.A. Rule-based Spreadsheet Data Transformation from Arbitrary to Relational Tables. Information Systems, 71, pp. 123–136, 2017. [DOI](https://doi.org/10.1016/j.is.2017.08.004) _(сверено)_
-- **[Shigarov2019]** Shigarov A., Khristyuk V., Mikhailov A. TabbyXL: Software Platform for Rule-Based Spreadsheet Data Extraction and Transformation. SoftwareX, 10, pp. 100270, 2019. [DOI](https://doi.org/10.1016/j.softx.2019.100270) _(сверено)_
-- **[Shigarov2023]** Shigarov A. Table Understanding: Problem Overview. WIREs Data Mining and Knowledge Discovery, 13(1), pp. e1482, 2023. _(сверить)_
+- **[Shigarov2023]** Shigarov A. Table Understanding: Problem Overview. WIREs Data Mining and Knowledge Discovery, 13(1), pp. e1482, 2023. [DOI](https://doi.org/10.1002/widm.1482) _(сверено)_
+- **[Shigarov2025]** Shigarov A.O. Regular Table Language for Data Extraction from Document Tables Accessible in Machine-Readable Formats. Lobachevskii Journal of Mathematics, 46(4), pp. 1495–1510, 2025. [DOI](https://doi.org/10.1134/S1995080225606150) _(сверено)_
 - **[Stergiou2000]** Stergiou K., Koubarakis M. Backtracking Algorithms for Disjunctions of Temporal Constraints. Artificial Intelligence, 120(1), pp. 81–117, 2000. _(сверить)_
+- **[Tkeshelashvili2016]** Ткешелашвили Н.М., Клименков С.В., Дергачев А.М. Метод распознавания структуры таблицы в электронных табличных документах. Программные продукты и системы, 29(4), с. 107–112, 2016. [DOI](https://doi.org/10.15827/0236-235x.116.107-112) _(сверено)_
 - **[vandenBrand2002]** van den Brand M., Scheerder J., Vinju J.J., Visser E. Disambiguation Filters for Scannerless Generalized LR Parsers. Compiler Construction (CC 2002), 2304, pp. 143–158, 2002. _(сверить)_
 - **[Warshall1962]** Warshall S. A Theorem on Boolean Matrices. Journal of the ACM, 9(1), pp. 11–12, 1962. _(сверить)_
+- **[Xiong2025]** Xiong K., Huang C.A., Wybrow M., Wu Y. TableCanoniser: Interactive Grammar-Powered Transformation of Messy, Non-Relational Tables to Canonical Tables. Proc. 2025 CHI Conf. on Human Factors in Computing Systems, 2025. [DOI](https://doi.org/10.1145/3706598.3714321) _(сверено; диапазон страниц в записи ACM не указан)_
 - **[Yannakakis1981]** Yannakakis M. Algorithms for Acyclic Database Schemes. Proc. 7th Int. Conf. on Very Large Data Bases (VLDB), pp. 82–94, 1981. _(сверить)_
 - **[Zanibbi2004]** Zanibbi R., Blostein D., Cordy J.R. A Survey of Table Recognition: Models, Observations, Transformations, and Inferences. Int. J. Document Analysis and Recognition, 7(1), pp. 1–16, 2004. _(сверить)_

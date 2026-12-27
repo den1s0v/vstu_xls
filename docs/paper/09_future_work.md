@@ -6,7 +6,7 @@
 ## 9.1. Точная модель рамки и невыпуклые условия
 
 * Моделировать «рамка = объемлющий прямоугольник» точно: `this.l = min_c c.l` — дизъюнкция (`this.l = c₁.l ∨ …`).
-  Это класс **DTP** (Disjunctive Temporal Problems), NP-трудный в общем случае, но с практичными алгоритмами
+  Это класс **DTP** (Disjunctive Temporal Problems), NP-полный в общем случае, но с практичными алгоритмами
   и SMT-решателями [Stergiou2000]. Цель — закрыть неполноту теоремы 1 (предложение 1) для небольших паттернов
   (число компонентов `k` мало), сохранив быстрый путь для остальных.
 * Допустить дизъюнктивные геометрические условия в языке (сейчас они выражаются только через `alt`).
@@ -49,7 +49,7 @@
       (календарная сетка `weeks_calendar`, кадры занятий на несколько групп) — см. [07](07_experiments.md).
 - [ ] Включить проверку стилей ячеек (`style:`) и `static_data` в движок и анализ.
 - [ ] Свести к единому диалекту оставшиеся устаревшие грамматики корпуса; убрать диагностики совместимости.
-- [ ] Сравнение с DMOS / TabbyXL / FLARE на общем наборе задач, где это возможно (требуются их реализации и
+- [ ] Сравнение с DMOS / RTL / FLARE на общем наборе задач, где это возможно (требуются их реализации и
       переписанные описания).
 - [ ] Бенчмарк на машинах с зафиксированной конфигурацией (CPU, версия Python) и с повторами для оценки дисперсии.
 - [ ] Сверить библиографию (пометка «сверить» в [references.md](references.md)) и формулировки «насколько нам
@@ -63,4 +63,4 @@
 automata products; global parse selection as ILP/MaxSAT; semi-join style evaluation for acyclic constraint graphs;
 synthesis of grammars from examples validated by the static analyses; combination with learned table detectors.
 *Engineering TODO (not limitations):* larger and cross-domain corpus, hand-labelled subset for precision/recall,
-generator coverage for the remaining complex patterns, style checks, comparison with DMOS/TabbyXL/FLARE.
+generator coverage for the remaining complex patterns, style checks, comparison with DMOS/RTL/FLARE.

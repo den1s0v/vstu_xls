@@ -6,7 +6,7 @@
 ## 2.1. Картинные языки и 2D-грамматики
 
 Классическая линия — описание изображений формальными схемами [Shaw1969], [Rosenfeld1979] и теория
-двумерных языков: распознаваемые картинные языки и tiling systems [Giammarresi1992], [Giammarresi1997],
+двумерных языков: распознаваемые картинные языки и tiling systems [Giammarresi1997],
 контекстно-свободные картинные грамматики (Kolam/Matz, Průša), tile grammars. Результаты касаются
 **выразительности и сложности разбора** над сеткой пикселей: для tiling systems и tile grammars разбор NP-полон,
 для регулярных tile-грамматик, включающих Kolam- и Průša-грамматики, — полиномиален, алгоритм — расширение CKY
@@ -21,7 +21,7 @@
 
 ## 2.2. Грамматики визуальных языков
 
-Constraint Multiset Grammars [Marriott1994], [Marriott1998] описывают визуальные языки как переписывание
+Constraint Multiset Grammars [Marriott1994] описывают визуальные языки как переписывание
 мультимножеств графических объектов с ограничениями на атрибуты (положение, размеры). Это ближайший по духу
 общий формализм: ограничения над геометрией и разбор по ним.
 
@@ -44,15 +44,15 @@ DMOS [Couasnon2006] — грамматический метод распозна
 
 Обзоры [Zanibbi2004], [Embley2006], [Shigarov2023] описывают модели таблиц (физическая и логическая структура) и
 парадигмы: эвристики [Hurst2000], онтологии и вывод [Pivk2007], обучение на макете [ChenCafarella2013], [Dong2019],
-наборы данных [Koci2019], [Hermans2015]. Правиловый подход TabbyXL [Shigarov2017], [Shigarov2019] выражает анализ
-таблицы правилами над объектной моделью таблицы (ячейки с границами, форматированием, содержимым) и исполняется
-движком правил.
+наборы данных [Koci2019], [Hermans2015]. Декларативный язык RTL [Shigarov2025] задаёт шаблоны структуры для извлечения
+записей из произвольных таблиц: шаблон сопоставляется с интерпретируемой моделью таблицы. Эвристический метод
+[Tkeshelashvili2016] распознаёт структуру электронной таблицы по оформлению ячеек.
 
 *Отличие.* Методы машинного обучения решают в основном *обнаружение* таблицы и ролей ячеек; наш подход —
 *извлечение известных шаблонов с явной структурой и объяснимыми решениями*; они комплементарны (обнаружитель
-выделяет область, грамматика разбирает). Правила TabbyXL — продукционные, их совокупное поведение подтверждается
-эмпирически на выборках; для нашего языка поведение определяется семантикой «множество всех разборов», а часть
-свойств проверяется статически.
+выделяет область, грамматика разбирает). TableCanoniser [Xiong2025] задаёт декларативную грамматику условий
+сопоставления и операций извлечения и строит каноническую таблицу интерактивно. Для нашего языка поведение
+определяется семантикой «множество всех разборов», а часть свойств описания проверяется статически.
 
 ## 2.5. Декларативное извлечение из таблиц по примерам
 
@@ -72,7 +72,7 @@ FlashExtract [LeGulwani2014] и FlashRelate [Barowy2015] синтезируют 
 базовое отношение двух блоков по каждой оси сводится к разностным ограничениям с константами 0/±1.
 Сети простых временных ограничений STN [Dechter1991] разрешимы за полиномиальное время:
 согласованность — отсутствие отрицательных циклов (Беллман–Форд [Bellman1958]), минимальная сеть — кратчайшие
-пути (Флойд–Уоршелл [Floyd1962], [Warshall1962]; см. [Cormen2009]). Дизъюнкции (DTP) делают задачу NP-трудной
+пути (Флойд–Уоршелл [Floyd1962], [Warshall1962]; см. [Cormen2009]). Дизъюнкции (DTP) делают задачу NP-полной
 [Dechter1991], [Stergiou2000].
 
 *Использование.* Мы применяем **только конъюнктивный** фрагмент, но в новой роли — как *инструмент
@@ -81,7 +81,7 @@ FlashExtract [LeGulwani2014] и FlashRelate [Barowy2015] синтезируют 
 
 ## 2.7. Разбор, неоднозначность и политика выбора
 
-Упорядоченный выбор PEG [Ford2004] и его последствия [Redziejowski2007], [Redziejowski2009]; приоритеты и
+Упорядоченный выбор PEG [Ford2004] и его последствия [Redziejowski2009]; приоритеты и
 longest-match в lex [Lesk1975]; разрешение конфликтов декларациями в yacc [Johnson1975], [Aho1975]; фильтры
 неоднозначности в SGLR/SDF [Klint1994], [vandenBrand2002]; анализ неоднозначности КС-грамматик [Brabrand2010]
 (общая задача неразрешима [HopcroftUllman1979]). Идея отделения *грамматики* от *правил выбора* — из этой
@@ -107,7 +107,7 @@ longest-match в lex [Lesk1975]; разрешение конфликтов де�
 
 | Вопрос | Ближайшие работы | Что добавляем |
 |---|---|---|
-| Язык для 2D-структур с блоками и текстом | CMG, DMOS, FLARE, правила TabbyXL | сеть разностных ограничений, лексические типы, политика отдельно |
+| Язык для 2D-структур с блоками и текстом | CMG, DMOS, FLARE, TableCanoniser, шаблоны RTL | сеть разностных ограничений, лексические типы, политика отдельно |
 | Проверка описания до запуска | grammarware-инструменты для строковых грамматик | STN-диагностика с контрпримером, лексические и неоднозначные конфликты |
 | Выполнение | CKY для картинных грамматик, движки правил | план поиска из замыкания STN, измеренный эффект |
 | Тесты | генераторы из КС-грамматик | порождение таблиц с объединёнными ячейками в окнах STN |
@@ -121,8 +121,8 @@ parsing complexity at the pixel level (NP-complete for tiling systems/tile gramm
 regional tile grammars); they have neither text-typed blocks nor static geometric consistency checking, as far as we know.
 *Constraint multiset grammars* [Marriott1994] and *DMOS* [Couasnon2006] are the closest general grammar formalisms
 for visual/document structure; we restrict ourselves to a convex fragment (difference constraints) to obtain analysis
-and planning. *Table recognition* [Zanibbi2004], [Embley2006], [Shigarov2023] is mostly heuristic/ML or production-rule
-based [Shigarov2017]; *FlashRelate* [Barowy2015] synthesizes tree-shaped spatial extraction programs with operational
+and planning. *Table recognition* [Zanibbi2004], [Embley2006], [Shigarov2023] is mostly heuristic or learned; declarative
+pattern extraction is represented by RTL [Shigarov2025]; *FlashRelate* [Barowy2015] synthesizes tree-shaped spatial extraction programs with operational
 selection tags. *Temporal constraint networks* [Dechter1991] supply tractable machinery (Bellman–Ford, Floyd–Warshall),
 which we repurpose as a design-time analysis and search-planning tool. The separation of structure from selection
 policy follows disambiguation filters [Klint1994], [vandenBrand2002]; plan derivation follows query optimizers
